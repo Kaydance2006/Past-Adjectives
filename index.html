@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nihongo Quest · Learn Japanese by Playing</title>
+<meta name="description" content="A game for kids learning beginner Japanese: describing words, past tense, subjects, verbs, hiragana, katakana, kanji and pronunciation.">
+<meta name="theme-color" content="#eef0d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef0d6; --bg2:#e2e6bd; --card:#fbfbea; --ink:#1b1b1b; --ink2:#5b6150; --line:#1b1b1b;
+  --coral:#ff6b5b; --sun:#ffc93c; --teal:#22c3ad; --blue:#4f8cff; --purple:#8b6bff; --green:#4fc24f; --pink:#ff8fc7; --orange:#ff9a3c;
+  --good:#38b24a; --bad:#ef4b4b;
+  --r:20px; --shadow:0 5px 0 var(--ink);
+  --font:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","IPAexGothic","IPAGothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(var(--bg2) 2px,transparent 2.5px);background-size:26px 26px;
+  font-size:18px;line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- layout ---------- */
+#app{max-width:1000px;margin:0 auto;padding:10px 12px 60px}
+#top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  padding:8px 10px;margin:0 -4px 12px;background:rgba(238,240,214,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink);border-radius:0 0 18px 18px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.15rem;letter-spacing:.2px}
+.brand .fox{font-size:1.9rem;display:inline-block;animation:wiggle 4s ease-in-out infinite}
+.brand small{display:block;font-size:.62rem;font-weight:800;color:var(--ink2);letter-spacing:1.5px;margin-top:-2px}
+.chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:3px solid var(--ink);border-radius:999px;background:var(--card);font-weight:800;font-size:.9rem;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+.chip.tog{cursor:pointer;user-select:none;transition:transform .08s}
+.chip.tog:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.chip.tog.on{background:var(--sun)}
+.chip.tog.off{background:#ddd;color:#777;text-decoration:line-through;text-decoration-thickness:2px}
+.chip.lvl{background:var(--purple);color:#fff}
+.chip.tog b{font-weight:900}
+.chip.fire{background:#ffe3d0}
+.xpbar{position:relative;width:90px;height:14px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.xpbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .6s}
+.iconbtn{width:42px;height:42px;display:grid;place-items:center;font-size:1.25rem;border:3px solid var(--ink);border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--ink)}
+.iconbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+.card{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;font-weight:900;font-size:1.1rem;
+  background:var(--sun);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);transition:transform .08s, box-shadow .08s;text-align:center}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{min-height:68px;font-size:1.4rem;padding:12px 30px;border-radius:20px}
+.btn.green{background:var(--green);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.blue{background:var(--blue);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.coral{background:var(--coral);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.white{background:var(--card)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:.95rem;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.center{justify-content:center}
+.grow{flex:1}
+.muted{color:var(--ink2)}
+.title{font-size:1.6rem;font-weight:900}
+.sub{color:var(--ink2);font-weight:700}
+
+/* ---------- Home ---------- */
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#fff3c4,#ffe0ef);}
+.mascot{font-size:5.2rem;line-height:1;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18));animation:bob 2.6s ease-in-out infinite;cursor:pointer;user-select:none}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font-weight:800}
+.bubble:before{content:"";position:absolute;left:-13px;top:22px;width:18px;height:18px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.section{margin:22px 4px 10px;font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.section small{font-weight:800;color:var(--ink2);font-size:.85rem}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.gcards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gcard{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 14px 12px;border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);background:var(--gc,#fff);transition:transform .1s, box-shadow .1s;min-height:132px}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.gcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.gcard .ge{font-size:2.4rem;line-height:1}
+.gcard b{font-size:1.08rem}
+.gcard span{font-size:.82rem;font-weight:700;color:rgba(0,0,0,.65)}
+.gcard .new{position:absolute;right:10px;top:10px;background:var(--ink);color:#fff;font-size:.7rem;padding:3px 8px;border-radius:99px;font-weight:900}
+.gcard.star{outline:4px dashed var(--coral);outline-offset:3px}
+.cta{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;padding:18px 22px;border-radius:24px;border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);text-align:left;width:100%}
+.cta:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.cta b{font-size:1.6rem;display:block}
+.cta span{font-weight:700;opacity:.95;font-size:.95rem}
+.cta .play{font-size:3rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lg{padding:4px 10px;border-radius:10px;border:2px solid var(--ink);font-weight:800;font-size:.85rem}
+
+/* roles (sentence parts) */
+.r-subj{background:#cfe0ff}.r-part{background:#fff0a8}.r-adj{background:#c9f2c7}.r-end{background:#e4e4e4}.r-amt{background:#ffd5ea}.r-time{background:#e3d8ff}.r-verb{background:#c9f2c7}.r-obj{background:#cfe0ff}.r-misc{background:#fff}
+
+/* ---------- Language layers ---------- */
+.lay{display:inline-flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.2}
+.lay .jp{font-size:1.45em;font-weight:900}
+.lay .ro{font-size:.78em;font-weight:800;color:#8a4b00}
+.lay .en{font-size:.78em;font-weight:700;color:var(--ink2)}
+.lay.sm .jp{font-size:1.1em}
+.lay.lg .jp{font-size:2.2em}
+ruby{ruby-position:over}
+rt{font-size:.5em;font-weight:800;color:#555}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+
+/* ---------- Play screen ---------- */
+.ptop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.progress{flex:1;height:22px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;position:relative}
+.progress i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#37d9c1 12px 24px);transition:width .4s;border-radius:99px}
+.score{font-weight:900;white-space:nowrap}
+.combo{font-weight:900;color:var(--coral);min-width:70px;text-align:right}
+.qcard{text-align:center;padding:14px 14px 18px;position:relative}
+.qlabel{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:.85rem;padding:4px 14px;border-radius:99px;margin-bottom:10px;letter-spacing:.3px}
+.qbig{font-size:6rem;line-height:1.05;margin:2px 0;min-height:1em}
+.qbig.txt{font-size:3.4rem;font-weight:900}
+.qbig.pile{font-size:1.7rem;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:560px;margin:0 auto}
+.qbig.pile span{animation:pop .35s both}
+.qline{font-size:1.25rem;font-weight:800;margin:6px 0}
+.sent{font-size:1.9rem;font-weight:900;line-height:1.7}
+.sent .ro{display:block;font-size:.5em;color:#8a4b00}
+.audiorow{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.say{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;min-height:44px;border:3px solid var(--ink);border-radius:14px;background:var(--teal);font-weight:900;color:#06332c;box-shadow:0 3px 0 var(--ink)}
+.say:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.say.slow{background:var(--sun)}
+.say.rec{background:var(--pink)}
+.say.rec.live{background:var(--bad);color:#fff;animation:pulse .8s infinite}
+.say.mini{min-height:34px;padding:2px 10px;font-size:.9rem;border-radius:11px}
+.choices{display:grid;gap:12px;margin-top:14px}
+.choices.c2{grid-template-columns:repeat(2,1fr)}
+.choices.c1{grid-template-columns:1fr}
+.choices.c3{grid-template-columns:repeat(3,1fr)}
+.choices.c4{grid-template-columns:repeat(4,1fr)}
+.choice{position:relative;min-height:78px;padding:12px;display:flex;align-items:center;justify-content:center;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);font-weight:900;transition:transform .1s, box-shadow .1s, background .2s}
+.choice:hover{transform:translateY(-2px);background:#fff}
+.choice:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.choice .k{position:absolute;left:8px;top:6px;font-size:.7rem;color:var(--ink2);font-weight:900}
+.choice.em{font-size:3.2rem}
+.choice.good{background:var(--good);color:#fff;animation:happy .5s}
+.choice.good .ro,.choice.good .en{color:#fff}
+.choice.bad{background:var(--bad);color:#fff;animation:shake .45s}
+.choice.bad .ro,.choice.bad .en{color:#fff}
+.choice.dim{opacity:.45}
+.choices.locked .choice{pointer-events:none}
+.choices.bubbles .choice{border-radius:999px;min-height:110px;box-shadow:0 5px 0 var(--ink),inset -10px -12px 0 rgba(0,0,0,.06),inset 10px 10px 0 rgba(255,255,255,.6);background:radial-gradient(circle at 30% 25%,#fff,#d8ecff);animation:float 3.2s ease-in-out infinite}
+.choices.bubbles .choice:nth-child(2){animation-delay:-.8s;background:radial-gradient(circle at 30% 25%,#fff,#ffe1ef)}
+.choices.bubbles .choice:nth-child(3){animation-delay:-1.6s;background:radial-gradient(circle at 30% 25%,#fff,#e6ffd6)}
+.choices.bubbles .choice:nth-child(4){animation-delay:-2.4s;background:radial-gradient(circle at 30% 25%,#fff,#fff0bd)}
+.choices.bubbles .choice.good{background:var(--good)}
+.choices.bubbles .choice.bad{background:var(--bad)}
+.fb{margin-top:14px;padding:14px 16px;border:3px solid var(--ink);border-radius:18px;text-align:left;animation:rise .3s both}
+.fb.good{background:#d9f7d4}.fb.bad{background:#ffe0dc}
+.fb h3{font-size:1.25rem;margin-bottom:4px}
+.fb .why{font-weight:700}
+.fb .ans{font-size:1.4rem;font-weight:900;margin:6px 0}
+.fb .nextrow{display:flex;justify-content:flex-end;margin-top:10px;gap:10px}
+.tag{display:inline-block;padding:1px 8px;border-radius:8px;border:2px solid var(--ink);font-weight:900;font-size:.8rem;margin-right:4px}
+
+/* build */
+.slots{min-height:84px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px;margin-top:10px;border:3px dashed var(--ink);border-radius:18px;background:#fff;background-image:linear-gradient(transparent 58px,#e6e6e6 58px 60px,transparent 60px)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;min-height:70px}
+.tile{min-width:56px;min-height:56px;padding:6px 14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);animation:pop .25s both;line-height:1.1}
+.tile small{font-size:.5em;color:#8a4b00;font-weight:800}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tile.used{visibility:hidden}
+.tile.wrong{background:#ffb3ab;animation:shake .4s}
+.tile.ok{animation:happy .5s}
+.slots.ok{background:#d9f7d4}
+.buildbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.hintline{font-weight:800;color:var(--coral);min-height:1.4em;margin-top:6px}
+
+/* results */
+.res{text-align:center}
+.stars{font-size:4rem;letter-spacing:4px;margin:6px 0}
+.stars .s{display:inline-block;filter:grayscale(1) opacity(.3);transform:scale(.7)}
+.stars .s.on{filter:none;animation:starin .6s both}
+.bigscore{font-size:3rem;font-weight:900}
+.statrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.stat{padding:8px 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-weight:900}
+.review{display:grid;gap:8px;text-align:left;margin-top:10px}
+.revitem{display:flex;gap:10px;align-items:center;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.revitem .emo{font-size:2rem}
+
+/* word book */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tab{padding:8px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--card);font-weight:900;box-shadow:0 3px 0 var(--ink)}
+.tab.on{background:var(--sun);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.wcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;text-align:center}
+.wcard .emo{font-size:2.8rem;line-height:1}
+.wcard .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mastery{display:flex;gap:3px}
+.mastery i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.mastery i.on{background:var(--sun)}
+details.forms{width:100%;font-size:.9rem}
+details.forms summary{cursor:pointer;font-weight:900;color:var(--blue);list-style:none;padding:4px}
+details.forms .frm{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-top:2px dotted #bbb;text-align:left}
+details.forms .frm b{font-size:.7rem;text-transform:uppercase;display:block;color:var(--ink2)}
+.peek{opacity:.0}
+
+/* kana */
+.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px}
+.kgrid.c3{grid-template-columns:repeat(3,1fr);max-width:400px}
+.kcell{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:14px;background:var(--card);box-shadow:0 4px 0 var(--ink);font-size:1.9rem;font-weight:900;line-height:1.05}
+.kcell small{font-size:.42em;color:#8a4b00;font-weight:800}
+.kcell:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.kcell.empty{visibility:hidden}
+.kcell.sel{background:var(--sun)}
+.kprev{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.kprev .huge{font-size:7rem;font-weight:900;line-height:1}
+.kwrap{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:18px;align-items:start}
+
+/* pad */
+.padwrap{position:relative;width:100%;height:280px;border:3px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;touch-action:none}
+.padwrap .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:rgba(40,60,200,.17);pointer-events:none;white-space:nowrap;user-select:none}
+.padwrap .guide{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to right,transparent calc(50% - 1px),#f1b6b6 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(to bottom,transparent calc(50% - 1px),#f1b6b6 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px));opacity:.7}
+.padwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.answerbox{font-size:3rem;font-weight:900;text-align:center}
+
+/* pron */
+.lesson{margin-bottom:14px}
+.lesson h3{font-size:1.25rem;display:flex;gap:8px;align-items:center}
+.lesson .tip{background:#fff3c4;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;font-weight:700;margin:10px 0}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ex{display:flex;flex-direction:column;gap:6px;padding:10px;border:3px solid var(--ink);border-radius:14px;background:#fff;align-items:center;text-align:center}
+.ex mark{background:#ffd54a;border-radius:6px;padding:0 2px;color:inherit}
+.beats{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.beat{width:44px;height:52px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;border:3px solid var(--ink);border-radius:10px;background:#fff;transition:background .1s, transform .1s}
+.beat.on{background:var(--coral);color:#fff;transform:translateY(-6px) scale(1.1)}
+.beat.long{width:88px}
+.recpanel{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.rnote{font-size:.8rem;font-weight:700;color:var(--ink2)}
+
+/* memory */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:10px auto}
+.mcard{aspect-ratio:1/1.05;perspective:700px;min-width:0}
+.mcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .in{transform:rotateY(180deg)}
+.mcard .f,.mcard .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}
+.mcard .b{background:repeating-linear-gradient(45deg,var(--blue) 0 10px,#6ea2ff 10px 20px);font-size:2.2rem}
+.mcard .f{background:var(--card);transform:rotateY(180deg);font-size:2.6rem}
+.mcard.done .f{background:#d9f7d4}
+.mcard.done{animation:happy .5s}
+.mcard .f .lay{font-size:1rem}
+.mcard .f .lay .jp{font-size:1.5em}
+
+/* modal & toast */
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(20,20,20,.55)}
+#modal.on{display:flex}
+.sheet{width:min(640px,100%);max-height:92vh;overflow:auto;animation:rise .25s both}
+.sheet h2{margin-bottom:10px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:2px dotted #b9b9a0}
+.setrow b{display:block}
+.setrow small{color:var(--ink2);font-weight:700}
+.sw{position:relative;width:60px;height:34px;flex:none;border:3px solid var(--ink);border-radius:99px;background:#ccc;transition:background .2s}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);transition:transform .2s;box-sizing:content-box;width:20px;height:20px}
+.sw.on{background:var(--green)}
+.sw.on:after{transform:translateX(26px)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;font-size:.9rem}
+.seg button.on{background:var(--sun)}
+input[type=text],select{font:inherit;font-weight:800;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;max-width:100%}
+input[type=range]{accent-color:var(--purple);width:160px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160px);opacity:0;pointer-events:none;z-index:80;background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;transition:transform .35s;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;text-align:center;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink)}
+.badge .emo{font-size:2.4rem}
+.badge.locked{filter:grayscale(1);opacity:.5}
+.badge b{font-size:.95rem}.badge span{font-size:.75rem;font-weight:700;color:var(--ink2)}
+.banner{background:#fff3c4;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:.9rem;margin-bottom:10px}
+
+/* ---------- animations ---------- */
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-12deg)}96%{transform:rotate(10deg)}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes happy{30%{transform:scale(1.1) rotate(-2deg)}60%{transform:scale(1.05) rotate(2deg)}}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes starin{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- small screens ---------- */
+@media (max-width:720px){
+  body{font-size:17px}
+  #top{padding:6px 8px;gap:6px;margin-bottom:8px}
+  #top .chips:nth-of-type(1){gap:4px}
+  .brand{font-size:1rem}.brand .fox{font-size:1.5rem}
+  .xpbar{display:none}
+  .chip.tog .lbl{display:none}
+  .chip.tog{padding:6px 14px;font-size:1rem}
+  .iconbtn{width:38px;height:38px;font-size:1.1rem;border-radius:12px}
+  .qbig{font-size:3.8rem}
+  .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)}
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .gcard{min-height:120px;padding:12px}
+  .hero{flex-direction:column;text-align:center}
+  .bubble:before{left:calc(50% - 9px);top:-12px;transform:rotate(135deg)}
+  .qbig.txt{font-size:2.6rem}
+  .sent{font-size:1.5rem}
+  .kwrap{grid-template-columns:1fr}
+  .xpbar{width:60px}
+  .brand small{display:none}
+  .choice.em{font-size:2.6rem}
+  .padwrap{height:230px}
+}
+@media (max-width:560px){ .choices.c4{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:420px){
+  .choices.c3{grid-template-columns:repeat(2,1fr)}
+  .chip{font-size:.8rem;padding:4px 8px}
+  .cta b{font-size:1.25rem}
+  .mgrid{gap:6px}.mcard .f{font-size:2rem}
+}
+
+@media (max-width:720px){.phcard{flex-wrap:wrap}.phcard .grow{flex:1 1 60%;min-width:0}.phcard .btns{flex:1 1 100%;justify-content:flex-start}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <main id="screen"></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<noscript><p style="padding:20px;font-family:sans-serif">Nihongo Quest needs JavaScript to run. Please turn it on and reload.</p></noscript>
+<script>
+'use strict';
+/* =====================================================================
+   DATA: kana tables, romaji, words (adjectives / things / verbs), phrases
+   ===================================================================== */
+
+// ---------- romaji ----------
+const SYL = {あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',
+  た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',な:'na',に:'ni',ぬ:'nu',ね:'ne',の:'no',は:'ha',ひ:'hi',ふ:'fu',へ:'he',ほ:'ho',
+  ま:'ma',み:'mi',む:'mu',め:'me',も:'mo',や:'ya',ゆ:'yu',よ:'yo',ら:'ra',り:'ri',る:'ru',れ:'re',ろ:'ro',わ:'wa',を:'o',ん:'n',
+  が:'ga',ぎ:'gi',ぐ:'gu',げ:'ge',ご:'go',ざ:'za',じ:'ji',ず:'zu',ぜ:'ze',ぞ:'zo',だ:'da',ぢ:'ji',づ:'zu',で:'de',ど:'do',
+  ば:'ba',び:'bi',ぶ:'bu',べ:'be',ぼ:'bo',ぱ:'pa',ぴ:'pi',ぷ:'pu',ぺ:'pe',ぽ:'po'};
+const SMALLY = {'ゃ':'ya','ゅ':'yu','ょ':'yo'};
+const MACRON = {a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};
+const toHira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+
+function toRomaji(str){
+  const s = toHira(str); let out = '', i = 0, dbl = false;
+  while (i < s.length){
+    const c = s[i], nx = s[i+1];
+    if (c === ' ' ){ out += ' '; i++; continue; }
+    if (c === '、'){ out += ','; i++; continue; }
+    if (c === '。'){ out += '.'; i++; continue; }
+    if (c === 'っ'){ dbl = true; i++; continue; }
+    if (c === 'ー'){ out = out.replace(/([aiueo])$/, (m,v) => MACRON[v]); i++; continue; }
+    let syl = SYL[c], adv = 1;
+    if (!syl){ out += c; i++; continue; }
+    if (nx && SMALLY[nx]){
+      const y = SMALLY[nx];
+      syl = /^(shi|chi|ji)$/.test(syl) ? syl.slice(0,-1) + y.slice(1) : syl.slice(0,-1) + y; adv = 2;
+    }
+    if (c === 'ん' && nx && /[あいうえおやゆよ]/.test(nx)) syl = "n'";
+    // long vowels: おお おう うう ああ
+    if (!dbl && ((c==='お'||c==='う') && /o$/.test(out) || (c==='う') && /u$/.test(out) || (c==='あ') && /a$/.test(out))){
+      out = out.replace(/([aiueo])$/, (m,v) => MACRON[v]); i += adv; continue;
+    }
+    if (dbl){ syl = (syl.startsWith('ch') ? 't' : syl[0]) + syl; dbl = false; }
+    out += syl; i += adv;
+  }
+  return out;
+}
+const MORA_SKIP = /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/;
+const moraCount = s => [...s].filter(c => !MORA_SKIP.test(c) && c !== ' ' && c !== '、' && c !== '。').length;
+function moraSplit(s){ // ['べ','ん','きょ','う'] — each item is one beat
+  const out = []; for (const c of s){ if (MORA_SKIP.test(c) && out.length) out[out.length-1] += c; else out.push(c); } return out;
+}
+
+// ---------- Kana tables ----------
+const KANA_BASIC = [['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],
+  ['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や',null,'ゆ',null,'よ'],
+  ['ら','り','る','れ','ろ'],['わ',null,null,null,'を'],['ん']];
+const KANA_VOICED = [['が','ぎ','ぐ','げ','ご'],['ざ','じ','ず','ぜ','ぞ'],['だ','ぢ','づ','で','ど'],['ば','び','ぶ','べ','ぼ'],['ぱ','ぴ','ぷ','ぺ','ぽ']];
+const KANA_BLEND = [['きゃ','きゅ','きょ'],['しゃ','しゅ','しょ'],['ちゃ','ちゅ','ちょ'],['にゃ','にゅ','にょ'],['ひゃ','ひゅ','ひょ'],
+  ['みゃ','みゅ','みょ'],['りゃ','りゅ','りょ'],['ぎゃ','ぎゅ','ぎょ'],['じゃ','じゅ','じょ'],['びゃ','びゅ','びょ'],['ぴゃ','ぴゅ','ぴょ']];
+const flat = rows => rows.flat().filter(Boolean);
+const QUIZ_HIRA = [...flat(KANA_BASIC), ...flat(KANA_VOICED).filter(k => k !== 'ぢ' && k !== 'づ'), ...flat(KANA_BLEND)];
+const QUIZ_HIRA_EASY = [...flat(KANA_BASIC), ...flat(KANA_VOICED).filter(k => k !== 'ぢ' && k !== 'づ')];
+
+// ---------- registry ----------
+const ADJ = [], NOUN = [], VERB = [], BYKEY = {};
+const reg = o => (BYKEY[o.key] = o);
+const CLASH = [['yasashii','kantan'],['taihen','muzukashii'],['omoshiroi','tanoshii'],['ureshii','tanoshii'],['kirei','ii'],['hima','genki']];
+
+function adj(id, kana, kanji, en, e1, team, emoji, x = {}){
+  const special = id === 'ii' ? 'よ' : id === 'kakkoii' ? 'かっこよ' : null;
+  const o = { key:'adj:'+id, id, cat:'adj', kana, kanji, en, e1, team, emoji, ro: x.ro || toRomaji(kana),
+    stem: team === 'i' ? (special || kana.slice(0,-1)) : kana,
+    kstem: kanji ? (team === 'i' ? kanji.slice(0,-1) : kanji) : null, special: !!special, base: team === 'i' ? kana.slice(0,-1) : kana, ...x };
+  if (id === 'ii'){ o.kstem = null; }
+  ADJ.push(o); reg(o); return o;
+}
+function noun(id, kana, kanji, en, emoji, x = {}){
+  const gl = x.gloss || en.replace(/^(the|my) /,'');
+  const o = { key:'noun:'+id, id, cat:'noun', kana, kanji, en: gl, gloss: gl, enS: en, emoji, ro: x.ro || toRomaji(kana), ...x };
+  NOUN.push(o); reg(o); return o;
+}
+function verb(id, kana, kanji, en, emoji, ms, msK, base, past, x = {}){
+  const o = { key:'verb:'+id, id, cat:'verb', kana, kanji, en, emoji, ro: x.ro || toRomaji(kana), ms, msK, base, past, ...x };
+  VERB.push(o); reg(o); return o;
+}
+
+// ---- Describing words (adjectives) ----
+adj('takai','たかい','高い','expensive / tall','expensive','i','💰');
+adj('yasui','やすい','安い','cheap','cheap','i','🏷️');
+adj('atarashii','あたらしい','新しい','new','new','i','✨');
+adj('furui','ふるい','古い','old','old','i','🏚️');
+adj('atsui','あつい','暑い','hot (weather)','hot','i','🥵');
+adj('samui','さむい','寒い','cold (weather)','cold','i','🥶');
+adj('ookii','おおきい','大きい','big','big','i','🐘');
+adj('chiisai','ちいさい','小さい','small','small','i','🐭');
+adj('tanoshii','たのしい','楽しい','fun','fun','i','🎢');
+adj('omoshiroi','おもしろい','面白い','interesting / funny','interesting','i','🤣');
+adj('tsumaranai','つまらない',null,'boring','boring','i','🥱');
+adj('muzukashii','むずかしい','難しい','difficult','difficult','i','🤯');
+adj('yasashii','やさしい',null,'easy / kind','kind','i','🤗');
+adj('kowai','こわい',null,'scary','scary','i','👻');
+adj('ii','いい',null,'good','good','i','👍',{sneaky:'いい is secretly よい — it turns into よ!'});
+adj('kakkoii','かっこいい',null,'cool','cool','i','😎',{sneaky:'かっこいい hides いい inside — it turns into かっこよ!'});
+adj('isogashii','いそがしい','忙しい','busy','busy','i','🏃');
+adj('ureshii','うれしい','嬉しい','happy / glad','happy','i','😄');
+adj('kanashii','かなしい','悲しい','sad','sad','i','😢');
+adj('itai','いたい','痛い','painful / it hurts','painful','i','🤕');
+adj('oishii','おいしい',null,'tasty','tasty','i','😋');
+adj('hima','ひま',null,'free (not busy)','free','na','🏖️');
+adj('kirei','きれい',null,'pretty / clean','pretty','na','🌸',{sneaky:'きれい ends in い but it is a な-word!'});
+adj('shizuka','しずか','静か','quiet','quiet','na','🤫');
+adj('nigiyaka','にぎやか',null,'lively','lively','na','🎉');
+adj('kantan','かんたん','簡単','easy / simple','easy','na','🧩');
+adj('taihen','たいへん','大変','tough / hard work','tough','na','😫');
+adj('genki','げんき','元気','energetic / well','energetic','na','💪');
+const A = id => BYKEY['adj:'+id];
+
+// ---- Things / people / places (SUBJECTS) ----
+// en = how it reads in an English sentence. t = only used with this time (past/now)
+noun('zou','ぞう',null,'the elephant','🐘',{kind:'animal'});
+noun('nezumi','ねずみ',null,'the mouse','🐭',{kind:'animal'});
+noun('inu','いぬ',null,'the dog','🐶',{kind:'animal'});
+noun('kuruma','くるま',null,'the car','🚗',{kind:'thing'});
+noun('tokei','とけい',null,'the watch','⌚',{kind:'thing',ro:'tokē'});
+noun('kutsu','くつ',null,'the shoes','👟',{kind:'thing',plural:true});
+noun('hon','ほん',null,'the book','📖',{kind:'thing',pl:'books',count:true});
+noun('gohan','ごはん',null,'the meal','🍚',{kind:'food',gloss:'meal / rice'});
+noun('keeki','ケーキ',null,'the cake','🍰',{kind:'food',mass:'cake'});
+noun('kukkii','クッキー',null,'the cookie','🍪',{kind:'food',pl:'cookies',count:true});
+noun('ringo','りんご',null,'the apple','🍎',{kind:'food',pl:'apples',count:true});
+noun('mizu','みず',null,'the water','💧',{kind:'food',mass:'water'});
+noun('tabemono','にほんの たべもの',null,'Japanese food','🍣',{kind:'food',ro:'nihon no tabemono',nospace:true,gloss:'Japanese food'});
+noun('sensei','せんせい',null,'the teacher','👩‍🏫',{kind:'person',ro:'sensē'});
+noun('gakkou','がっこう',null,'the school','🏫',{kind:'place'});
+noun('heya','へや',null,'the room','🛏️',{kind:'place'});
+noun('kurasu','クラス',null,'the class','🎒',{kind:'place'});
+noun('shukudai','しゅくだい',null,'the homework','📒',{kind:'thing'});
+noun('tesuto','テスト',null,'the test','📝',{kind:'thing'});
+noun('eiga','えいが',null,'the movie','🎬',{kind:'thing',ro:'eiga'});
+noun('machi','まち',null,'the town','🏘️',{kind:'place'});
+noun('tomodachi','ともだち',null,'my friend','🧑‍🤝‍🧑',{kind:'person'});
+noun('watashi','わたし',null,'I','🙋',{kind:'person',i:true,gloss:'me / I'});
+noun('tonari','となりの ひと',null,'my neighbor','🏡',{kind:'person',ro:'tonari no hito',gloss:'neighbor'});
+noun('hawai','ハワイ',null,'Hawaii','🌺',{kind:'place'});
+noun('toukyou','とうきょう',null,'Tokyo','🗼',{kind:'place'});
+noun('kinou','きのう','昨日','yesterday','📅',{kind:'time',t:'past',ro:'kinō'});
+noun('kyou','きょう','今日','today','🌞',{kind:'time',t:'now'});
+noun('ototoi','おととい','一昨日','the day before yesterday','🗓️',{kind:'time',t:'past',gloss:'day before yesterday'});
+noun('gakusei','がくせい',null,'the student','🎓',{kind:'person',noSubj:true});
+noun('ame','あめ',null,'the rain','🌧️',{kind:'thing',noSubj:true});
+const N = id => BYKEY['noun:'+id];
+// The "who/what is it about?" words used for sentences (each with sensible describing words).
+// "adj:english" = use that English word in the translation.
+const PAIRS = {
+  zou:'ookii kowai yasashii:kind ii kakkoii', nezumi:'chiisai kowai yasashii:kind ii', inu:'kowai ookii chiisai genki yasashii:kind kakkoii ii',
+  kuruma:'atarashii furui takai yasui ookii chiisai kakkoii ii', tokei:'takai yasui atarashii furui ookii chiisai kakkoii ii',
+  kutsu:'atarashii furui takai yasui ookii chiisai kakkoii ii', hon:'omoshiroi tsumaranai muzukashii kantan yasashii:easy atarashii furui takai yasui ii',
+  gohan:'oishii takai yasui ii', keeki:'oishii takai yasui ookii chiisai ii', ringo:'oishii yasui takai ookii chiisai',
+  tabemono:'oishii takai yasui ii', sensei:'yasashii:kind kowai isogashii genki kakkoii omoshiroi:funny hima ii',
+  gakkou:'ookii chiisai atarashii furui kirei:clean shizuka nigiyaka tanoshii ii', heya:'kirei:clean ookii chiisai atarashii furui shizuka atsui samui',
+  kurasu:'omoshiroi tanoshii tsumaranai nigiyaka shizuka muzukashii kantan taihen ii', shukudai:'muzukashii yasashii:easy kantan taihen tsumaranai omoshiroi',
+  tesuto:'muzukashii yasashii:easy kantan taihen', eiga:'omoshiroi tsumaranai kowai ii kanashii tanoshii',
+  machi:'shizuka nigiyaka kirei ookii chiisai atarashii furui ii', tomodachi:'genki hima isogashii yasashii:kind omoshiroi:funny kakkoii ureshii kanashii ii',
+  watashi:'genki hima isogashii ureshii kanashii', tonari:'yasashii:kind genki shizuka isogashii kowai omoshiroi:funny',
+  hawai:'atsui kirei nigiyaka shizuka ii tanoshii', toukyou:'nigiyaka ookii takai kirei isogashii ii omoshiroi',
+  kinou:'atsui samui tanoshii isogashii taihen ii omoshiroi tsumaranai', ototoi:'atsui samui tanoshii isogashii taihen ii omoshiroi tsumaranai',
+  kyou:'atsui samui tanoshii isogashii taihen ii omoshiroi hima'
+};
+const SUBJECTS = Object.keys(PAIRS).map(id => N(id));
+
+// ---- Verbs (from the picture cards) ----  verb(id, kana, kanji, en, emoji, masuStem, masuStemKanji, englishBase, englishPast)
+verb('hanasu','はなす','話す','to talk','🗣️','はなし','話し','talk','talked');
+verb('kau','かう','買う','to buy','🛒','かい','買い','buy','bought',{obj:'hon kutsu kuruma tokei keeki ringo kukkii'});
+verb('yomu','よむ','読む','to read','📖','よみ','読み','read','read',{obj:'hon'});
+verb('kaku','かく','書く','to write','✏️','かき','書き','write','wrote',{obj:'hon'});
+verb('kuru','くる','来る','to come','🚪','き','来','come','came');
+verb('matsu','まつ','待つ','to wait','⏳','まち','待ち','wait','waited');
+verb('okiru','おきる','起きる','to wake up','⏰','おき','起き','wake up','woke up');
+verb('wakaru','わかる',null,'to understand','💡','わかり',null,'understand','understood');
+verb('suru','する',null,'to do','💻','し',null,'do','did',{obj:'shukudai tesuto'});
+verb('toru','とる',null,'to take a photo','📷','とり',null,'take a photo','took a photo');
+verb('aru','ある',null,'to have / there is','📚','あり',null,'have','had');
+verb('neru','ねる','寝る','to sleep','😴','ね','寝','sleep','slept');
+verb('kiku','きく','聞く','to listen','🎧','きき','聞き','listen','listened');
+verb('kaeru','かえる','帰る','to go home','🏠','かえり','帰り','go home','went home');
+verb('nomu','のむ','飲む','to drink','🥤','のみ','飲み','drink','drank',{obj:'mizu'});
+verb('au','あう','会う','to meet','🤝','あい','会い','meet','met');
+verb('taberu','たべる','食べる','to eat','🍽️','たべ','食べ','eat','ate',{obj:'keeki kukkii ringo gohan'});
+verb('iku','いく','行く','to go','🚌','いき','行き','go','went');
+verb('miru','みる','見る','to watch','👀','み','見','watch','watched',{obj:'eiga'});
+verb('benkyou','べんきょうする','勉強する','to study','🧠','べんきょうし','勉強し','study','studied');
+const V = id => BYKEY['verb:'+id];
+
+ADJ.forEach(a => { a.clash = CLASH.filter(p => p.includes(a.id)).flat().filter(x => x !== a.id); });
+
+// ---------- Phrases (listen & say) ----------
+const PHRASES = [
+ ['きのうは あつかったです。','Yesterday was hot.','🥵'],['おとといは たのしかったです。','The day before yesterday was fun.','🎢'],
+ ['きのうは さむかったです。','Yesterday was cold.','🥶'],['テストは むずかしくなかったです。','The test was not difficult.','📝'],
+ ['えいがは よくなかったです。','The movie was not good.','🎬'],['ぞうは おおきかったです。','The elephant was big.','🐘'],
+ ['ねずみは おおきくなかったです。','The mouse was not big.','🐭'],['とけいは たかかったです。','The watch was expensive.','⌚'],
+ ['きょうは ひまですか。','Are you free today?','🏖️'],['ええ、ひまです。','Yes, I am free.','👍'],['いいえ、ひまじゃないです。','No, I am not free.','🙅'],
+ ['せんせいは やさしいですか。','Is the teacher kind?','👩‍🏫'],['がっこうは おおきいですか。','Is the school big?','🏫'],
+ ['へやは きれいですか。','Is your room clean?','🛏️'],['にほんの たべものは おいしいですか。','Is Japanese food tasty?','🍣'],
+ ['クラスは おもしろいですか。','Is the class interesting?','🎒'],['しゅくだいは むずかしいですか。','Is the homework hard?','📒'],
+ ['あなたの まちは しずかですか。','Is your town quiet?','🏘️'],
+ ['ともだちの へやは きれいです。でも、わたしの へやは きれいじゃないです。',"My friend's room is clean. But my room is not clean.",'🧑‍🤝‍🧑'],
+ ['ともだちの くるまは いいです。でも、わたしの くるまは よくないです。',"My friend's car is good. But my car is not good.",'🚗'],
+ ['テストは むずかしくないです。やさしいです。','The test is not hard. It is easy.','🧩'],
+ ['ハワイは あつくないです。きれいです。','Hawaii is not hot. It is pretty.','🌺'],['とうきょうは にぎやかです。','Tokyo is lively.','🗼'],
+ ['わたしの まちは しずかです。','My town is quiet.','🤫'],['クッキーを たくさん たべました。','I ate a lot of cookies.','🍪'],
+ ['ケーキを すこし たべました。','I ate a little cake.','🍰'],['みずを すこし のみました。','I drank a little water.','💧'],
+ ['りんごが たくさん あります。','There are a lot of apples.','🍎'],['ほんが すこし あります。','There are a few books.','📖'],
+ ['とても きれいです。','It is very pretty.','🌸'],['すこし あついです。','It is a little hot.','🥵'],
+ ['べんきょうしました。','I studied.','🧠'],['べんきょうしませんでした。',"I didn't study.",'🧠']
+].map(([k,en,emoji]) => ({ kana:k, en, emoji, ro: phraseRomaji(k), key:'phrase:'+k }));
+PHRASES.forEach(p => reg(p));
+function phraseRomaji(k){
+  const chunks = k.match(/[^ 、。]+[、。]*/g) || [];
+  const words = chunks.map(ch => {
+    const tail = (ch.match(/[、。]+$/) || [''])[0], body = ch.slice(0, ch.length - tail.length);
+    const m = body.match(/^(.+)(は|を|が|の)$/);
+    let r;
+    if (body === 'いいえ') r = 'īe';
+    else if (m) r = toRomaji(m[1]) + ' ' + ({は:'wa',を:'o',が:'ga',の:'no'})[m[2]];
+    else r = toRomaji(body);
+    return r + tail.replace(/、/g, ',').replace(/。/g, '.');
+  });
+  let r = words.join(' ');
+  r = r.replace(/ja(nai|nakatta)/g, 'ja $1').replace(/([a-zāīūēō])(desuka)/g, '$1 desu ka').replace(/([a-zāīūēō])(desu|deshita)\b/g, '$1 $2')
+       .replace(/([a-zāīūēō])ja (nai|nakatta)/g, '$1 ja $2').replace(/(enkyō)shi/g, '$1 shi').replace(/tokei/g, 'tokē').replace(/sensei/g, 'sensē');
+  r = r.replace(/(^|[.] )([a-zāīūēō])/g, (m, a, b) => a + b.toUpperCase());
+  return r;
+}
+
+// ---------- Pronunciation lessons ----------
+const LESSONS = [
+ { id:'vowels', emoji:'🅰️', title:'The 5 Vowel Sounds', kid:'Japanese has only 5 vowel sounds. They are short, crisp and NEVER change!',
+   tip:'あ = "ah" (like father) · い = "ee" (like see) · う = "oo" (like food, lips relaxed) · え = "eh" (like pet) · お = "oh" (like go, but short)',
+   ex:[['あ','a','ah'],['い','i','ee'],['う','u','oo'],['え','e','eh'],['お','o','oh'],['あい','ai','love'],['いえ','ie','house']] },
+ { id:'beats', emoji:'🥁', title:'Every Beat is the Same Length', kid:'Say each little kana like one clap. In English we stretch some sounds — in Japanese every beat gets the SAME time. Tap the word to see the beats!',
+   tip:'たかい = 3 beats (ta · ka · i). おおきい = 4 beats (o · o · ki · i). べんきょう = 4 beats (be · n · kyo · u). Little ゃゅょ stick to the kana before them. ん, っ and ー each get a full beat!',
+   beat:true, ex:[['たかい','takai','expensive'],['おおきい','ōkii','big'],['がっこう','gakkō','school'],['べんきょう','benkyō','study'],['クッキー','kukkī','cookie'],['ありがとう','arigatō','thank you']] },
+ { id:'long', emoji:'↔️', title:'Long Vowels — Hold It!', kid:'When you see a vowel twice (おお, おう, ええ, ああ, うう) or a katakana ー, hold the sound for TWO beats. A short vowel and a long vowel can be totally different words!',
+   tip:'おおきい (ōkii) = hold the "o"! きょう (kyō) = today, きょ (kyo) is NOT a word. In romaji a bar on top (ō, ū, ē, ā, ī) means "hold it".',
+   ex:[['おおきい','ōkii','big','おお'],['きのう','kinō','yesterday','う'],['きょう','kyō','today','う'],['とうきょう','Tōkyō','Tokyo','う'],['ケーキ','kēki','cake','ー'],['クッキー','kukkī','cookie','ー'],['せんせい','sensē','teacher','い'],['とけい','tokē','watch','い']] },
+ { id:'small-tsu', emoji:'⏸️', title:'Small っ — The Tiny Pause', kid:'A small っ is a silent beat. Stop your mouth for a tiny moment, then say the next sound. Past tense is full of it: かった!',
+   tip:'かた (kata) = shoulder, かった (katta) = won / was. Feel the stop before "ta": ka·(pause)·ta. つ is "tsu", but the SMALL っ is silent.',
+   ex:[['かった','katta','won / bought','っ'],['あつかった','atsukatta','was hot','っ'],['おもしろかった','omoshirokatta','was fun','っ'],['がっこう','gakkō','school','っ'],['クッキー','kukkī','cookie','ッ'],['かっこいい','kakkoii','cool','っ']] },
+ { id:'blends', emoji:'🔗', title:'Small ゃ ゅ ょ — Blends', kid:'Small ゃ ゅ ょ squish into the kana before them to make ONE beat: き + ょ = きょ (kyo).',
+   tip:'Big や (ya) = 1 beat, small ゃ = joins the kana. きや = ki·ya (2 beats), きゃ = kya (1 beat). じゃない = "ja nai". しゅくだい = "shu·ku·da·i".',
+   ex:[['きょう','kyō','today','ょ'],['しゅくだい','shukudai','homework','ゅ'],['じゃない','ja nai','is not','ゃ'],['じゃなかった','ja nakatta','was not','ゃ'],['べんきょう','benkyō','study','ょ'],['ちゃ','cha','cha!','ゃ']] },
+ { id:'voiced', emoji:'🔸', title:'Dots ゛ and Circles ゜', kid:'Two little dots (てんてん) make a sound "buzzy": か → が, さ → ざ, た → だ, は → ば. A circle (まる) on は-row makes it "pop": は → ぱ.',
+   tip:'Put your hand on your throat: か (ka) is quiet, が (ga) buzzes! ぱ (pa) pops a puff of air.',
+   ex:[['か → が','ka → ga','',''],['た → だ','ta → da','',''],['は → ば → ぱ','ha → ba → pa','',''],['ともだち','tomodachi','friend','だ'],['ごはん','gohan','meal / rice','ご'],['ぞう','zō','elephant','ぞ']] },
+ { id:'n', emoji:'🐝', title:'ん — Its Own Beat', kid:'ん is the only kana that is just a consonant. It is a full beat: hum "n" like a bee for one clap.',
+   tip:'ほん = ho·n (2 beats), せんせい = se·n·se·i (4 beats). Before p, b, m it sounds like "m" — don’t worry, your mouth does it by itself!',
+   ex:[['ほん','hon','book','ん'],['ごはん','gohan','meal / rice','ん'],['せんせい','sensē','teacher','ん'],['べんきょう','benkyō','study','ん'],['にほん','nihon','Japan','ん']] },
+ { id:'particles', emoji:'🪄', title:'Magic Helper Words: は を へ', kid:'Three kana change their sound when they are helper words (particles)! は says "wa", を says "o", へ says "e".',
+   tip:'Subject marker: きのうは = "kinō WA" (not "ha"). Object marker: ケーキを = "kēki O". Everywhere else は is "ha": はな (hana), ごはん (gohan).',
+   ex:[['きのうは','kinō wa','yesterday (subject)','は'],['わたしは','watashi wa','I (subject)','は'],['ケーキを','kēki o','cake (object)','を'],['りんごが','ringo ga','apple (subject)','が'],['はな','hana','flower (normal は!)','は']] },
+ { id:'desu', emoji:'🤫', title:'Whispered Vowels: です and ます', kid:'Japanese people whisper the "u" at the end of です and ます. It sounds like "dess" and "mass"!',
+   tip:'です = "dess" · ます = "mass" · たべました = "tabemashta". The vowel i/u almost disappears between quiet sounds: すき = "ski".',
+   ex:[['です','desu','is  (say "dess")','す'],['たべます','tabemasu','eat  (say "tabemass")','す'],['あついです','atsui desu','is hot','す'],['たかかったです','takakatta desu','was expensive','す']] },
+ { id:'r', emoji:'🌀', title:'The Japanese R, and Friends', kid:'Japanese ら り る れ ろ is a quick flip of the tongue — like the "tt" in "butter" or a soft "d". つ = "tsu" (like "cats"), ふ = "fu" (blow softly, between f and h), し = "shi", ち = "chi".',
+   tip:'ら = "la/da/ra" mixed. Say "butter" fast, then stop before the "b"… that tongue-tap is the Japanese R!',
+   ex:[['ありがとう','arigatō','thank you','ら'],['つまらない','tsumaranai','boring','つ'],['ふるい','furui','old','ふ'],['あたらしい','atarashii','new','ら'],['むずかしい','muzukashii','difficult','ず']] }
+];
+const SOUND_PAIRS = [ // minimal pairs for listening quiz: [short, long/pause, meaning-short, meaning-long, rule]
+ ['かた','かった','shoulder','won / was','small っ (pause)'],['おばさん','おばあさん','aunt','grandmother','long vowel'],
+ ['おじさん','おじいさん','uncle','grandfather','long vowel'],['ゆき','ゆうき','snow','courage','long vowel'],
+ ['ビル','ビール','building','beer','long ー'],['きて','きって','come!','stamp','small っ (pause)'],
+ ['さか','さっか','slope','writer','small っ (pause)'],['ここ','こうこう','here','high school','long vowel']
+];
+
+'use strict';
+/* =====================================================================
+   CORE: utils, saved progress, audio (sfx / music / voice / recorder),
+   display helpers, grammar forms, confetti
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+/* ---------- saved progress (stays on this device only) ---------- */
+const DEF = {
+  settings:{ showJp:true, showRo:true, showEn:true, kanji:'kana', sfx:true, music:true, auto:true, rate:0.85, voice:'', name:'' },
+  prof:{ xp:0, stars:0, streak:0, last:'', rounds:0, perfects:0, bestCombo:0, correct:{}, writes:0, recs:0, bestMemory:0, played:{} },
+  mastery:{}, seen:{}, badges:{}
+};
+function loadState(){
+  const st = JSON.parse(JSON.stringify(DEF));
+  try {
+    const o = JSON.parse(localStorage.getItem('nihongo-quest-v1') || 'null');
+    if (o) for (const k of Object.keys(st)) if (o[k] && typeof o[k] === 'object') Object.assign(st[k], o[k]);
+  } catch (e) {}
+  return st;
+}
+const ST = loadState();
+const S = ST.settings;
+let saveTimer = null;
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem('nihongo-quest-v1', JSON.stringify(ST)); } catch (e) {} }, 150); }
+window.addEventListener('pagehide', () => { try { localStorage.setItem('nihongo-quest-v1', JSON.stringify(ST)); } catch (e) {} });
+
+const strength = id => (ST.mastery[id] || {s:0}).s;
+function bump(id, ok){
+  const m = ST.mastery[id] || (ST.mastery[id] = { c:0, w:0, s:0 });
+  if (ok){ m.c++; m.s = Math.min(5, m.s + 1); } else { m.w++; m.s = Math.max(0, m.s - 1); }
+  m.t = Date.now();
+}
+function markSeen(key){
+  ST.seen[key] = Date.now();
+  const keys = Object.keys(ST.seen);
+  if (keys.length > 3500){ keys.sort((a,b) => ST.seen[a] - ST.seen[b]).slice(0, 800).forEach(k => delete ST.seen[k]); }
+}
+const levelOf = xp => Math.floor(Math.sqrt(xp / 150)) + 1;
+const levelStart = l => 150 * (l - 1) * (l - 1);
+const LEVELS = ['Seedling 🌱','Explorer 🧭','Ninja Trainee 🥷','Kana Kid 🔤','Word Wizard 🧙','Sentence Samurai ⚔️','Grammar Knight 🛡️','Past-Tense Pro ⏪','Dragon Rider 🐉','Sensei 🦊','Legend 🌟'];
+const levelName = l => LEVELS[Math.min(l - 1, LEVELS.length - 1)];
+
+/* ---------- toast + modal ---------- */
+let toastT;
+function toast(msg, ms = 2400){
+  const t = $('#toast'); t.innerHTML = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms);
+}
+function openModal(html){ const m = $('#modal'); m.innerHTML = `<div class="sheet card">${html}</div>`; m.classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); $('#modal').innerHTML = ''; }
+
+/* =====================================================================
+   SOUND EFFECTS + MUSIC (made in the browser — no files to download)
+   ===================================================================== */
+const Snd = (() => {
+  let ctx, master, sfxG, musG, timer = null, nextT = 0, step = 0, duck = 1, idx = 3;
+  const mid = n => 440 * Math.pow(2, (n - 69) / 12);
+  function ensure(){
+    if (!ctx){
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      try { ctx = new C(); } catch (e) { return null; }
+      master = ctx.createGain(); master.connect(ctx.destination);
+      sfxG = ctx.createGain(); sfxG.gain.value = 0.55; sfxG.connect(master);
+      musG = ctx.createGain(); musG.gain.value = 0; musG.connect(master);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(f, t, d, type = 'sine', v = 0.25, dest = sfxG, slideTo){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + d + 0.05);
+  }
+  const fx = {
+    tap(){ const t = ctx.currentTime; tone(mid(88), t, .07, 'triangle', .14); },
+    pop(){ const t = ctx.currentTime; tone(mid(82), t, .1, 'sine', .22, sfxG, mid(100)); },
+    flip(){ const t = ctx.currentTime; tone(mid(76), t, .06, 'square', .06); tone(mid(81), t + .05, .06, 'square', .05); },
+    good(n = 1){ const t = ctx.currentTime; [72, 76, 79, 84].forEach((m, i) => tone(mid(m + (n > 3 ? 2 : 0)), t + i * .07, .22, 'triangle', .22)); tone(mid(96), t + .28, .3, 'sine', .08); },
+    bad(){ const t = ctx.currentTime; tone(mid(60), t, .22, 'sawtooth', .13, sfxG, mid(52)); tone(mid(55), t + .16, .3, 'sawtooth', .12, sfxG, mid(46)); },
+    combo(n){ const t = ctx.currentTime; const b = 72 + Math.min(n, 8); [0, 4, 7, 12].forEach((m, i) => tone(mid(b + m), t + i * .05, .18, 'square', .09)); },
+    star(i = 0){ const t = ctx.currentTime; tone(mid(79 + i * 4), t, .35, 'triangle', .25); tone(mid(91 + i * 4), t + .02, .3, 'sine', .1); },
+    win(){ const t = ctx.currentTime; [[72,0],[72,.12],[72,.24],[76,.4],[72,.56],[79,.72],[84,.95]].forEach(([m, d]) => { tone(mid(m), t + d, .3, 'square', .1); tone(mid(m - 12), t + d, .3, 'triangle', .14); }); },
+    badge(){ const t = ctx.currentTime; [76, 79, 83, 88, 91].forEach((m, i) => tone(mid(m), t + i * .08, .3, 'sine', .22)); },
+    whoosh(){ const t = ctx.currentTime; tone(mid(60), t, .25, 'sine', .08, sfxG, mid(84)); }
+  };
+  function play(name, a){ if (!S.sfx) return; if (!ensure()) return; try { fx[name](a); } catch (e) {} }
+  // gentle pentatonic music, generated live so it never repeats exactly
+  const SCALE = [60, 62, 64, 67, 69, 72, 74, 76, 79];
+  const BASS = [48, 52, 55, 50, 53, 57, 55, 52];
+  function sched(){
+    while (nextT < ctx.currentTime + 0.35){
+      const t = nextT, s = step;
+      if (s % 2 === 0 && Math.random() < .8){ idx = clamp(idx + pick([-2,-1,-1,0,1,1,2]), 0, SCALE.length - 1); tone(mid(SCALE[idx]), t, .38, 'triangle', .5, musG); }
+      if (s % 4 === 0) tone(mid(BASS[(s / 4) % BASS.length | 0] - 0), t, .8, 'sine', .55, musG);
+      if (s % 8 === 4) tone(mid(SCALE[clamp(idx + 2, 0, 8)] + 12), t, .2, 'sine', .15, musG);
+      nextT += .24; step++;
+    }
+  }
+  function applyMusic(){
+    if (!ctx) return;
+    const want = S.music ? 0.11 * duck : 0;
+    musG.gain.setTargetAtTime(want, ctx.currentTime, .15);
+    if (S.music && !timer){ nextT = ctx.currentTime + .1; step = 0; timer = setInterval(sched, 80); }
+    if (!S.music && timer){ clearInterval(timer); timer = null; }
+  }
+  return {
+    play, ensure,
+    wake(){ if (ensure()) applyMusic(); },
+    music(){ if (ensure()) applyMusic(); },
+    duck(on){ duck = on ? 0.3 : 1; applyMusic(); }
+  };
+})();
+const sfx = (n, a) => Snd.play(n, a);
+
+/* =====================================================================
+   VOICE (the browser's own Japanese voice) — hear every word & sentence
+   ===================================================================== */
+const TTS = {
+  api: 'speechSynthesis' in window, all: [], ja: [], voice: null, loaded: false,
+  init(){
+    if (!this.api) return;
+    const load = () => {
+      this.all = speechSynthesis.getVoices() || [];
+      this.ja = this.all.filter(v => /^ja/i.test(v.lang) || /japan|日本/i.test(v.name));
+      this.loaded = this.all.length > 0; this.choose();
+    };
+    load();
+    try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) { speechSynthesis.onvoiceschanged = load; }
+    setTimeout(load, 700); setTimeout(load, 2000);
+  },
+  choose(){
+    this.voice = this.ja.find(v => v.name === S.voice)
+      || this.ja.find(v => /kyoko|nanami|haruka|google|siri|o-ren|female/i.test(v.name)) || this.ja[0] || null;
+  },
+  can(){ return this.api && (this.ja.length > 0 || !this.loaded); },
+  status(){ return !this.api ? 'none' : this.ja.length ? 'ok' : this.loaded ? 'missing' : 'unknown'; },
+  speak(text, rate){
+    return new Promise(res => {
+      if (!this.can() || !text){ res(); return; }
+      try {
+        const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ''));
+        u.lang = 'ja-JP'; if (this.voice) u.voice = this.voice; u.rate = rate || S.rate; u.pitch = 1.08;
+        let done = false; const fin = () => { if (done) return; done = true; Snd.duck(false); res(); };
+        u.onstart = () => Snd.duck(true); u.onend = fin; u.onerror = fin; setTimeout(fin, 15000);
+        const go = () => speechSynthesis.speak(u);
+        if (speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); setTimeout(go, 60); } else go();
+      } catch (e) { res(); }
+    });
+  },
+  stop(){ try { speechSynthesis.cancel(); } catch (e) {} Snd.duck(false); }
+};
+TTS.init();
+const say = (t, slow) => TTS.speak(t, slow ? 0.5 : undefined);
+
+/* ---------- record yourself & compare (stays on this device) ---------- */
+const Rec = {
+  mr: null, stream: null, url: null, active: null,
+  supported: () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder),
+  async start(onStop){
+    this.stop();
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = []; this.mr = new MediaRecorder(this.stream);
+    this.mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    this.mr.onstop = () => {
+      this.stream && this.stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: this.mr.mimeType || 'audio/webm' });
+      if (this.url) URL.revokeObjectURL(this.url);
+      this.url = URL.createObjectURL(blob); onStop(this.url);
+    };
+    this.mr.start(); this.t = setTimeout(() => this.stop(), 5000);
+  },
+  stop(){ clearTimeout(this.t); if (this.mr && this.mr.state !== 'inactive') this.mr.stop(); },
+  play(url){ const a = new Audio(url); a.play().catch(() => {}); return new Promise(r => { a.onended = r; a.onerror = r; }); }
+};
+
+/* =====================================================================
+   DISPLAY HELPERS — Japanese / romaji / English layers
+   ===================================================================== */
+function rubyOf(k, kj){
+  let i = 0; while (i < k.length && i < kj.length && k[k.length-1-i] === kj[kj.length-1-i]) i++;
+  const kk = k.slice(0, k.length - i), jj = kj.slice(0, kj.length - i), suf = k.slice(k.length - i);
+  if (!jj) return esc(k);
+  return `<ruby>${esc(jj)}<rt>${esc(kk)}</rt></ruby>${esc(suf)}`;
+}
+function jpFmt(k, kj, force){
+  const m = force || S.kanji;
+  if (!kj || m === 'kana') return esc(k);
+  if (m === 'kanji') return esc(kj);
+  return rubyOf(k, kj);
+}
+/* it = {jp: html, ro: text, en: text}; ex = layers a game must NOT show ('jp','ro','en'); '!' = never force something to appear */
+function lay(it, ex = [], cls = ''){
+  let jp = S.showJp && !ex.includes('jp'), ro = S.showRo && !ex.includes('ro'), en = S.showEn && !ex.includes('en');
+  if (!jp && !ro && !en && !ex.includes('!')){ if (!ex.includes('jp')) jp = true; else if (!ex.includes('ro')) ro = true; else if (!ex.includes('en')) en = true; }
+  if (!jp && !ro && !en) return '';
+  return `<span class="lay ${cls}">${jp ? `<span class="jp">${it.jp}</span>` : ''}${ro ? `<span class="ro">${esc(it.ro)}</span>` : ''}${en ? `<span class="en">${esc(it.en)}</span>` : ''}</span>`;
+}
+const itemOf = w => ({ jp: jpFmt(w.kana, w.kanji), ro: w.ro, en: w.en, emoji: w.emoji, say: w.kana, w });
+const emo = e => `<span class="emo">${e}</span>`;
+
+/* ---------- grammar: building the forms taught in class ---------- */
+const DESU = () => ({ k:'です', role:'end', r:'desu' });
+const T = (k, kj, role, r, gap) => ({ k, kj: kj || null, role, r, gap });
+function adjTokens(a, form){
+  if (a.team === 'i'){
+    const mk = end => T(a.stem + end, a.kstem ? a.kstem + end : null, 'adj');
+    if (form === 'is') return [T(a.kana, a.kanji, 'adj'), DESU()];
+    if (form === 'not') return [mk('くない'), DESU()];
+    if (form === 'was') return [mk('かった'), DESU()];
+    return [mk('くなかった'), DESU()];
+  }
+  const base = T(a.kana, a.kanji, 'adj');
+  if (form === 'is') return [base, DESU()];
+  if (form === 'not') return [base, T('じゃない', null, 'adj', 'ja nai'), DESU()];
+  if (form === 'was') return [base, T('でした', null, 'end', 'deshita')];
+  return [base, T('じゃなかった', null, 'adj', 'ja nakatta'), DESU()];
+}
+function nounTokens(n, form){
+  const base = T(n.kana, n.kanji, 'adj', n.ro);
+  if (form === 'is') return [base, DESU()];
+  if (form === 'not') return [base, T('じゃない', null, 'adj', 'ja nai'), DESU()];
+  if (form === 'was') return [base, T('でした', null, 'end', 'deshita')];
+  return [base, T('じゃなかった', null, 'adj', 'ja nakatta'), DESU()];
+}
+function verbTokens(v, form){
+  const e = { masu:'ます', masen:'ません', mashita:'ました', masendeshita:'ませんでした' }[form];
+  if (form === 'dict') return [T(v.kana, v.kanji, 'verb', v.ro)];
+  return [T(v.ms + e, v.msK ? v.msK + e : null, 'verb')];
+}
+const tokR = t => t.r || toRomaji(t.k).replace(/masendeshita$/, 'masen deshita');
+const tokKana = ts => ts.map(t => t.k).join('').replace(/\s/g, '');
+const tokRo = ts => ts.map(tokR).join(' ').replace(/\s+/g, ' ');
+const tokHTML = ts => ts.map(t => jpFmt(t.k, t.kj) + (t.gap ? ' ' : '')).join('');
+const kanaOf = ts => tokKana(ts);
+const formItem = (ts, en) => ({ jp: tokHTML(ts), ro: tokRo(ts), en: en || '', say: tokKana(ts) });
+function sentHTML(ts, cls = ''){
+  const ro = S.showRo ? `<span class="ro">${esc(cap(tokRo(ts)) + (/[.?]$/.test(tokRo(ts)) ? '' : '.'))}</span>` : '';
+  return `<span class="sent ${cls}"><span class="jp">${tokHTML(ts)}。</span>${ro}</span>`;
+}
+const PART = (k, r) => ({ k, role:'part', r: r || ({は:'wa',が:'ga',を:'o',の:'no',へ:'e'})[k], gap:true });
+const SUBJ = n => T(n.kana, n.kanji, 'subj', n.ro);
+const be = (n, past) => n.i ? (past ? 'was' : 'am') : n.plural ? (past ? 'were' : 'are') : (past ? 'was' : 'is');
+const enAdj = (n, e1, form) => {
+  const past = form === 'was' || form === 'wasnt', neg = form === 'not' || form === 'wasnt';
+  return cap(n.enS) + ' ' + be(n, past) + (neg ? ' not' : '') + ' ' + e1 + '.';
+};
+const FORM_NAME = { is:'IS', not:'IS NOT', was:'WAS', wasnt:"WASN'T" };
+const FORM_ICON = { is:'🌞', not:'🚫', was:'⏪', wasnt:'⏪🚫' };
+function pairsOf(n){ return PAIRS[n.id].split(' ').map(x => { const [id, e] = x.split(':'); const a = A(id); return { a, e1: e || a.e1 }; }); }
+function formsFor(n){ return n.t === 'past' ? ['was','wasnt'] : n.t === 'now' ? ['is','not'] : ['is','not','was','wasnt']; }
+
+/* ---------- confetti ---------- */
+const FX = {
+  c: null, x: null, parts: [], on: false,
+  init(){ this.c = $('#confetti'); this.x = this.c.getContext('2d'); const rs = () => { this.c.width = innerWidth; this.c.height = innerHeight; }; rs(); addEventListener('resize', rs); },
+  burst(px, py, n = 50, emojis){
+    const cols = ['#ff6b5b','#ffc93c','#22c3ad','#4f8cff','#8b6bff','#4fc24f','#ff8fc7'];
+    for (let i = 0; i < n; i++){
+      const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+      this.parts.push({ x:px, y:py, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 6, g:.28, r:Math.random() * 6, vr:(Math.random() - .5) * .4, c:pick(cols), w:6 + Math.random() * 8, h:4 + Math.random() * 6, life:90 + Math.random() * 50, e:emojis && Math.random() < .35 ? pick(emojis) : null });
+    }
+    this.run();
+  },
+  rain(emojis){
+    for (let i = 0; i < 110; i++){
+      this.parts.push({ x:Math.random() * innerWidth, y:-20 - Math.random() * innerHeight * .6, vx:(Math.random() - .5) * 2, vy:2 + Math.random() * 3, g:.05, r:Math.random() * 6, vr:(Math.random() - .5) * .3,
+        c:pick(['#ff6b5b','#ffc93c','#22c3ad','#4f8cff','#8b6bff','#4fc24f','#ff8fc7']), w:8 + Math.random() * 8, h:5 + Math.random() * 7, life:200 + Math.random() * 100, e:emojis && Math.random() < .25 ? pick(emojis) : null });
+    }
+    this.run();
+  },
+  run(){
+    if (this.on) return; this.on = true;
+    const step = () => {
+      const x = this.x; x.clearRect(0, 0, this.c.width, this.c.height);
+      this.parts = this.parts.filter(p => p.life > 0 && p.y < this.c.height + 40);
+      for (const p of this.parts){
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--; p.vx *= .995;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.min(1, p.life / 30);
+        if (p.e){ x.font = '26px sans-serif'; x.fillText(p.e, -13, 10); } else { x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+        x.restore();
+      }
+      if (this.parts.length) requestAnimationFrame(step); else { this.on = false; x.clearRect(0, 0, this.c.width, this.c.height); }
+    };
+    requestAnimationFrame(step);
+  }
+};
+
+'use strict';
+/* =====================================================================
+   QUESTION GENERATORS — every game makes brand-new questions each time
+   Question fields (strings or functions so they can redraw when the
+   Japanese / Romaji / English switches change):
+     key, game, kind:'choice'|'build', label, big, bigCls, line, speak,
+     choices:[{html,cls}], answer, fb(), sayAfter, words:[], cols, skin
+   ===================================================================== */
+const val = x => typeof x === 'function' ? x() : x;
+const ROLE_NAME = { subj:'subject', part:'marker', adj:'describing word', end:'ending', amt:'how much', verb:'action', obj:'thing', time:'when', misc:'' };
+const SUBJ_OK = () => SUBJECTS.filter(n => !n.noSubj);
+const NOT_TIME = () => SUBJECTS.filter(n => !n.t && !n.noSubj);
+
+function mkChoice(base, correct, wrongs){
+  const arr = shuffle([{ ...correct, ok:true }, ...wrongs.map(w => ({ ...w, ok:false }))]);
+  return { kind:'choice', cols:2, ...base, choices:arr, answer:arr.findIndex(c => c.ok) };
+}
+function distract(w, pool, n = 3){
+  const bad = new Set([w.id, ...(w.clash || [])]), emos = new Set([w.emoji]), out = [];
+  for (const x of shuffle(pool)){
+    if (bad.has(x.id) || emos.has(x.emoji)) continue; emos.add(x.emoji); out.push(x); if (out.length >= n) break;
+  }
+  return out;
+}
+const poolOf = cat => cat === 'adj' ? ADJ : cat === 'verb' ? VERB : NOUN;
+const wordChoice = (w, ex = ['en']) => ({ html: () => lay(itemOf(w), ex) });
+const picChoice = w => ({ html: () => emo(w.emoji), cls: 'em' });
+const fbWord = w => () => `<div class="ans">${emo(w.emoji)} ${lay(itemOf(w), [], 'sm')}</div>`;
+const chipsOf = ts => `<div class="row" style="gap:6px;margin:6px 0">${ts.map(t => `<span class="tag r-${t.role}">${jpFmt(t.k, t.kj)}${ROLE_NAME[t.role] ? `<small style="font-weight:700"> · ${ROLE_NAME[t.role]}</small>` : ''}</span>`).join('')}</div>`;
+const fbSent = (ts, en, why, chips = true) => () => `<div class="ans">${sentHTML(ts)}</div>${S.showEn && en ? `<div class="muted" style="font-weight:800">${esc(en)}</div>` : ''}${chips ? chipsOf(ts) : ''}${why ? `<div class="why">${why}</div>` : ''}`;
+
+/* ---------- Picture Pop: picture -> pick the word ---------- */
+// 'form' variant: verbs show polite ます-form, describing words show the です-form (same form on every choice)
+function formOf(w, variant){
+  if (variant === 'form' && w.cat === 'verb') return verbTokens(w, 'masu');
+  if (variant === 'form' && w.cat === 'adj') return adjTokens(w, 'is');
+  return null;
+}
+const formChoice = (w, ex = ['en'], ts) => ts ? { html: () => lay({ jp: tokHTML(ts), ro: roSp(tokKana(ts)), en: w.en }, ex) } : wordChoice(w, ex);
+function genPicture(){
+  const cat = pick(['adj','adj','verb','verb','noun','noun']), pool = poolOf(cat), w = pick(pool), variant = cat !== 'noun' && Math.random() < .4 ? 'form' : 'base';
+  const ds = distract(w, pool), ts = formOf(w, variant);
+  return mkChoice({ key:'picture|' + w.key + '|' + variant, game:'picture', label: variant === 'form' ? (cat === 'verb' ? 'Which polite verb matches the picture? (ます)' : 'Which sentence ending matches? (です)') : 'Which word matches the picture?', big:() => emo(w.emoji), skin:'bubbles',
+    fb:fbWord(w), sayAfter: ts ? tokKana(ts) : w.kana, words:[w.key] },
+    formChoice(w, ['en'], ts), ds.map(x => formChoice(x, ['en'], formOf(x, variant))));
+}
+/* ---------- Reading Rocket: read the word -> pick the picture ---------- */
+function genRead(){
+  const cat = pick(['adj','adj','verb','noun']), pool = poolOf(cat), w = pick(pool), variant = cat !== 'noun' && Math.random() < .4 ? 'form' : 'base', ts = formOf(w, variant);
+  return mkChoice({ key:'read|' + w.key + '|' + variant, game:'read', label:'Read it! What does it mean?', big:() => lay(ts ? { jp: tokHTML(ts), ro: roSp(tokKana(ts)), en:'' } : itemOf(w), ['en'], 'lg'), bigCls:'txt', cols:2,
+    fb:fbWord(w), sayAfter: ts ? tokKana(ts) : w.kana, words:[w.key]},
+    picChoice(w), distract(w, pool).map(picChoice));
+}
+/* ---------- Sound Detective: listen -> choose ---------- */
+function genListen(){
+  const v = pick(['pic','pic','word','sent','sent']);
+  if (v === 'sent'){
+    const s = pick(NOT_TIME()), pr = pick(pairsOf(s)), f = pick(['is','not','was','wasnt']);
+    const mk = ff => [SUBJ(s), PART('は'), ...adjTokens(pr.a, ff)];
+    const right = mk(f), others = shuffle(['is','not','was','wasnt'].filter(x => x !== f)).slice(0, 3);
+    const ch = ts => ({ html: () => lay({ jp: tokHTML(ts), ro: cap(tokRo(ts)), en:'' }, ['en'], 'sm') });
+    return mkChoice({ key:`listen|sent|${s.id}|${pr.a.id}|${f}`, game:'listen', label:'Listen! Which sentence did you hear?', big:() => emo('🎧'), speak:tokKana(right), hearBtn:tokKana(right), cols:1,
+      fb:fbSent(right, enAdj(s, pr.e1, f), 'Listen for the ending — ' + FORM_NAME[f] + '!'), sayAfter:tokKana(right), words:[pr.a.key, s.key] },
+      ch(right), others.map(ff => ch(mk(ff))));
+  }
+  const cat = pick(['adj','verb','noun']), pool = poolOf(cat), w = pick(pool), ds = distract(w, pool);
+  if (v === 'word') return mkChoice({ key:'listen|word|' + w.key, game:'listen', label:'Listen! Which word did you hear?', big:() => emo('🎧'), speak:w.kana, hearBtn:w.kana,
+    fb:fbWord(w), sayAfter:w.kana, words:[w.key] }, wordChoice(w), ds.map(x => wordChoice(x)));
+  return mkChoice({ key:'listen|pic|' + w.key, game:'listen', label:'Listen! Which picture is it?', big:() => emo('🎧'), speak:w.kana, hearBtn:w.kana,
+    fb:fbWord(w), sayAfter:w.kana, words:[w.key] }, picChoice(w), ds.map(picChoice));
+}
+
+/* ---------- Kana Builder: spell it with kana tiles ---------- */
+function buildTiles(units, extraN, katakana){
+  const tiles = units.map((k, i) => ({ id:i, k }));
+  const have = new Set(units), pool = (katakana ? QUIZ_HIRA_EASY.map(toKata) : QUIZ_HIRA_EASY).filter(k => !have.has(k));
+  sample(pool, extraN).forEach((k, i) => tiles.push({ id:units.length + i, k, extra:true }));
+  return shuffle(tiles);
+}
+function genSpell(){
+  let tries = 0;
+  while (tries++ < 40){
+    const v = pick(['word','word','word','form']);
+    let target, w, label, big, key, en = '', words, form;
+    if (v === 'form'){
+      const a = pick(ADJ); form = pick(['was','wasnt','not']); const ts = adjTokens(a, form); target = tokKana(ts); w = a;
+      label = 'Spell it: ' + FORM_ICON[form] + ' ' + FORM_NAME[form]; big = () => emo(a.emoji) + emo(FORM_ICON[form]);
+      en = enAdj({ enS:'It', plural:false }, a.e1, form); key = `spell|form|${a.id}|${form}`; words = [a.key];
+    } else {
+      w = pick([...ADJ, ...VERB, ...NOUN]); target = w.kana.replace(/ /g, ''); label = 'Spell the word with the kana tiles'; big = () => emo(w.emoji);
+      key = 'spell|word|' + w.key; words = [w.key]; en = w.en;
+    }
+    const units = moraSplit(target); if (units.length < 2 || units.length > 10) continue;
+    const kata = /[ァ-ヺ]/.test(target);
+    const tiles = buildTiles(units, units.length > 7 ? 1 : 2, kata);
+    const wd = w;
+    return { kind:'build', game:'spell', key, label, big, bigCls:'', speak:target, hearBtn:target,
+      line:() => lay({ jp:'', ro: v === 'form' ? roSp(target) : w.ro, en: v === 'form' ? en : w.en }, ['jp','!']),
+      tiles, solutions:[units], tileMode:'kana', words,
+      fb: () => `<div class="ans">${v === 'form' ? tokHTMLSimple(target, wd, form) : lay(itemOf(w), [], 'sm')}</div>`, sayAfter:target };
+  }
+  return genPicture();
+}
+function tokHTMLSimple(target, a, form){ const ts = adjTokens(a, form); return `<span class="lay sm"><span class="jp">${tokHTML(ts)}</span>${S.showRo ? `<span class="ro">${esc(tokRo(ts))}</span>` : ''}</span>`; }
+
+/* ---------- Sentence Train: build sentences (subject focus!) ---------- */
+function tileOf(t, id, extra){ return { id, k:t.k, kj:t.kj, role:t.role, ro:tokR(t), say: t.k === 'は' ? 'わ' : t.k === 'を' ? 'お' : t.k === 'へ' ? 'え' : t.k, extra:!!extra }; }
+function tilesFrom(tokens, wrongs){ const arr = tokens.map((t, i) => tileOf(t, i)); wrongs.forEach((t, i) => arr.push(tileOf(t, tokens.length + i, true))); return shuffle(arr); }
+function pickWrongTokens(answerTokens, candidates, n){
+  const have = new Set(answerTokens.map(t => t.k)), seen = new Set(), out = [];
+  for (const t of shuffle(candidates)){ if (have.has(t.k) || seen.has(t.k)) continue; seen.add(t.k); out.push(t); if (out.length >= n) break; }
+  return out;
+}
+const AMT = { takusan:{ k:'たくさん', kj:null, role:'amt', r:'takusan', gap:true, en:'a lot', emoji:'🍪🍪🍪' }, sukoshi:{ k:'すこし', kj:'少し', role:'amt', r:'sukoshi', gap:true, en:'a little', emoji:'🍪' } };
+const AMT_ITEMS = { takusan:{ id:'takusan', key:'misc:takusan', kana:'たくさん', kanji:null, ro:'takusan', en:'a lot', emoji:'🧺' }, sukoshi:{ id:'sukoshi', key:'misc:sukoshi', kana:'すこし', kanji:'少し', ro:'sukoshi', en:'a little', emoji:'🤏' } };
+Object.values(AMT_ITEMS).forEach(reg);
+const AMT_COMBOS = [['taberu','keeki'],['taberu','kukkii'],['taberu','ringo'],['nomu','mizu'],['kau','hon'],['kau','keeki'],['kau','ringo'],['kau','kukkii'],['yomu','hon'],
+  ['aru','hon'],['aru','keeki'],['aru','kukkii'],['aru','ringo'],['aru','mizu']];
+function amtEnglish(v, o, amt, isAru){
+  const noun = o.pl || o.mass || o.en, many = o.count;
+  const q = amt === 'takusan' ? 'a lot of ' : many ? 'a few ' : 'a little ';
+  if (isAru) return amt === 'takusan' ? (many ? 'There are a lot of ' + noun + '.' : 'There is a lot of ' + noun + '.') : (many ? 'There are a few ' + noun + '.' : 'There is a little ' + noun + '.');
+  return 'I ' + v.past + ' ' + q + noun + '.';
+}
+function amtSentence(v, o, amt, withI, front){
+  const isAru = v.id === 'aru';
+  const obj = T(o.kana, o.kanji, 'obj', o.ro), part = PART(isAru ? 'が' : 'を'), am = { ...AMT[amt] }, verbT = T(isAru ? 'あります' : v.ms + 'ました', isAru ? null : (v.msK ? v.msK + 'ました' : null), 'verb', isAru ? 'arimasu' : undefined);
+  const pre = withI && !isAru ? [SUBJ(N('watashi')), PART('は')] : [];
+  return front ? [...pre, am, obj, part, verbT] : [...pre, obj, part, am, verbT];
+}
+function genSentence(){
+  const v = pick(['plain','plain','plain','plain','plain','amount','amount','amount','question','question','answer','answer','demo']);
+  if (v === 'plain'){
+    const s = pick(SUBJ_OK()), pr = pick(pairsOf(s)), f = pick(formsFor(s)), ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f)];
+    const cands = ['is','not','was','wasnt'].filter(x => x !== f).flatMap(x => adjTokens(pr.a, x)).concat(Math.random() < .5 ? [PART('が')] : []);
+    const wrong = pickWrongTokens(ts, cands, 2); const en = enAdj(s, pr.e1, f);
+    return { kind:'build', game:'sentence', key:`sentence|plain|${s.id}|${pr.a.id}|${f}`, label:'🚂 Build the sentence!', big:() => emo(s.emoji) + emo(pr.a.emoji) + emo(FORM_ICON[f]),
+      line:() => S.showEn ? esc(en) : '', tiles:tilesFrom(ts, wrong), solutions:[ts.map(t => t.k)], tileMode:'sentence', hearBtn:tokKana(ts),
+      fb:fbSent(ts, en, `<b>${s.kana}</b> is the SUBJECT — the thing the sentence is about. <b>は</b> marks it.`), sayAfter:tokKana(ts), words:[pr.a.key, s.key] };
+  }
+  if (v === 'amount'){
+    const [vid, oid] = pick(AMT_COMBOS), vb = V(vid), o = N(oid), amt = pick(['takusan','sukoshi']), withI = Math.random() < .45, isAru = vid === 'aru';
+    const ts = amtSentence(vb, o, amt, withI, false), alt = amtSentence(vb, o, amt, withI, true), en = amtEnglish(vb, o, amt, isAru);
+    const other = amt === 'takusan' ? 'sukoshi' : 'takusan';
+    const cands = [{ ...AMT[other] }, PART(isAru ? 'を' : 'が'), T(isAru ? 'ありました' : vb.ms + 'ます', null, 'verb')];
+    const wrong = pickWrongTokens(ts, cands, 2);
+    return { kind:'build', game:'sentence', key:`sentence|amount|${vid}|${oid}|${amt}|${withI ? 'I' : ''}`, label:'🍪 Build the sentence!',
+      big:() => emo(o.emoji.repeat(amt === 'takusan' ? 5 : 2)), line:() => S.showEn ? esc(en) : '', tiles:tilesFrom(ts, wrong), solutions:[ts.map(t => t.k), alt.map(t => t.k)], tileMode:'sentence', hearBtn:tokKana(ts),
+      fb:fbSent(ts, en, `たくさん / すこし can go <b>after the thing</b> or at the <b>front</b>. The little words を / が stay stuck to the thing!`), sayAfter:tokKana(ts), words:[vb.key, o.key] };
+  }
+  if (v === 'question'){
+    const s = pick(SUBJ_OK().filter(x => !x.t || x.t)), pr = pick(pairsOf(s)), f = s.t === 'past' ? 'was' : s.t === 'now' ? 'is' : pick(['is','is','was']);
+    const ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f), T('か', null, 'end', 'ka')];
+    const past = f === 'was', bw = cap(be(s, past)), en = bw + ' ' + s.enS + ' ' + pr.e1 + '?';
+    const wrong = pickWrongTokens(ts, [...adjTokens(pr.a, f === 'is' ? 'was' : 'is'), PART('が'), T('ね', null, 'end', 'ne')], 2);
+    return { kind:'build', game:'sentence', key:`sentence|question|${s.id}|${pr.a.id}|${f}`, label:'❓ Make it a question! (add か)', big:() => emo(s.emoji) + emo(pr.a.emoji) + emo('❓'),
+      line:() => S.showEn ? esc(en) : '', tiles:tilesFrom(ts, wrong), solutions:[ts.map(t => t.k)], tileMode:'sentence', hearBtn:tokKana(ts),
+      fb:fbSent(ts, en, 'Add <b>か</b> at the end and it becomes a question!'), sayAfter:tokKana(ts), words:[pr.a.key, s.key] };
+  }
+  if (v === 'answer'){
+    const s = pick(NOT_TIME()), pr = pick(pairsOf(s)), yes = Math.random() < .5;
+    const q = [SUBJ(s), PART('は'), ...adjTokens(pr.a, 'is'), T('か', null, 'end', 'ka')];
+    const lead = yes ? T('ええ、', null, 'misc', 'ee,') : T('いいえ、', null, 'misc', 'īe,');
+    const ts = [lead, ...adjTokens(pr.a, yes ? 'is' : 'not')];
+    const wrongLead = yes ? T('いいえ、', null, 'misc', 'īe,') : T('ええ、', null, 'misc', 'ee,');
+    const cands = [wrongLead, ...adjTokens(pr.a, yes ? 'not' : 'is'), ...adjTokens(pr.a, 'was')];
+    const wrong = pickWrongTokens(ts, cands, 2), en = enAdj(s, pr.e1, 'is').replace('.', '?').replace(/^(\w+) (.*)\?$/, (m, a, b) => m); const qEn = cap(be(s, false)) + ' ' + s.enS + ' ' + pr.e1 + '?';
+    return { kind:'build', game:'sentence', key:`sentence|answer|${s.id}|${pr.a.id}|${yes}`, label:yes ? '✅ Answer YES! ええ、…' : '❌ Answer NO! いいえ、…',
+      big:() => `<div class="sent" style="font-size:1.6rem">${sentHTML(q)}</div>`, bigCls:'', line:() => S.showEn ? esc(qEn) : '',
+      tiles:tilesFrom(ts, wrong), solutions:[ts.map(t => t.k)], tileMode:'sentence', hearBtn:tokKana(q),
+      fb:fbSent(ts, (yes ? 'Yes, ' : 'No, ') + (yes ? 'it is ' : 'it is not ') + pr.e1 + '.', 'Copy the describing word from the question!', false), sayAfter:tokKana(ts), words:[pr.a.key], speak:tokKana(q) };
+  }
+  // demo: friend YES, me NO (pair work practice)
+  const D = [['hon','omoshiroi'],['kuruma','ii'],['inu','kowai'],['gohan','oishii'],['tokei','takai'],['kutsu','kakkoii'],['tomodachi','genki'],['tomodachi','hima']];
+  const [nid, aid] = pick(D), n = N(nid), a = A(aid), person = nid === 'tomodachi';
+  const mkPhrase = (ts, role) => ({ k:tokKana(ts), kj:null, role, r:tokRo(ts), html:tokHTML(ts) });
+  const friendS = person ? [T('ともだち', null, 'subj', 'tomodachi'), PART('は')] : [T('ともだち', null, 'subj', 'tomodachi'), PART('の'), SUBJ(n), PART('は')];
+  const meS = person ? [T('わたし', null, 'subj', 'watashi'), PART('は')] : [T('わたし', null, 'subj', 'watashi'), PART('の'), SUBJ(n), PART('は')];
+  const yesT = adjTokens(a, 'is'), noT = adjTokens(a, 'not'), yesG = yesT.map((t, i) => i === yesT.length - 1 ? { ...t, gap:true } : t);
+  const chunks = [
+    ...(person ? [[friendS, 'subj']] : [[friendS.slice(0, 2), 'subj'], [friendS.slice(2), 'subj']]), [yesT, 'adj'], [[T('でも、', null, 'misc', 'demo,', true)], 'misc'],
+    ...(person ? [[meS, 'subj']] : [[meS.slice(0, 2), 'subj'], [meS.slice(2), 'subj']]), [noT, 'adj']
+  ].map(([ts, role], i) => ({ id:i, k:tokKana(ts), role, ro:tokRo(ts), html:tokHTML(ts) }));
+  const wrong = { id:chunks.length, k:tokKana(adjTokens(a, 'was')), role:'adj', ro:tokRo(adjTokens(a, 'was')), html:tokHTML(adjTokens(a, 'was')), extra:true };
+  const full = [...friendS, ...yesG, T('でも、', null, 'misc', 'demo,', true), ...meS, ...noT];
+  const en = `${person ? 'My friend is' : "My friend's " + n.gloss.split(' / ')[0] + ' is'} ${a.e1}. But ${person ? 'I am not' : 'my ' + n.gloss.split(' / ')[0] + ' is not'} ${a.e1}.`;
+  return { kind:'build', game:'sentence', key:`sentence|demo|${nid}|${aid}`, label:'🆚 Friend YES, but me NO!', big:() => emo(n.emoji) + emo('👍') + emo('👎'),
+    line:() => S.showEn ? esc(en) : '', tiles:shuffle([...chunks, wrong]), solutions:[chunks.map(c => c.k)], tileMode:'sentence', hearBtn:tokKana(full),
+    fb:fbSent([...friendS, ...yesG, T('でも、', null, 'misc', 'demo,', true), ...meS, ...noT], en, 'でも = but. Say the friend’s YES first, then your NO.', false), sayAfter:tokKana(full), words:[a.key, n.key] };
+}
+
+/* ---------- Subject Spotlight ---------- */
+function genSubject(){
+  const v = pick(['tap','tap','pick','pick','particle','particle']);
+  if (v === 'tap'){
+    const s = pick(SUBJ_OK()), pr = pick(pairsOf(s)), f = pick(formsFor(s)), ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f)];
+    const chunks = [ts[0], ts[1], ts[2], ts[ts.length - 1]].filter((t, i, arr) => arr.findIndex(u => u.k === t.k) === i);
+    const en = enAdj(s, pr.e1, f);
+    return { kind:'choice', cols:4, game:'subject', key:`subject|tap|${s.id}|${pr.a.id}|${f}`, label:'🔦 Tap the SUBJECT — who or what is it about?', big:() => sentHTML(ts), bigCls:'',
+      line:() => S.showEn ? esc(en) : '', hearBtn:tokKana(ts), choices:null,
+      fb:fbSent(ts, en, `<b>${s.kana}</b> (${s.gloss || s.en}) is the subject. <b>は</b> sits right behind it like a little flag!`), sayAfter:tokKana(ts), words:[s.key, pr.a.key],
+      ...(() => { const arr = chunks.map(t => ({ html:() => lay({ jp:jpFmt(t.k, t.kj), ro:tokR(t), en:'' }, ['en']), ok:t === ts[0] })); const sh = shuffle(arr); return { choices:sh, answer:sh.findIndex(c => c.ok) }; })() };
+  }
+  if (v === 'pick'){
+    const s = pick(SUBJ_OK()), pr = pick(pairsOf(s)), f = pick(formsFor(s)), ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f)];
+    const blank = [T('＿＿', null, 'subj', '____'), PART('は'), ...adjTokens(pr.a, f)], en = enAdj(s, pr.e1, f);
+    const ds = distract(s, SUBJ_OK(), 3);
+    return mkChoice({ key:`subject|pick|${s.id}|${pr.a.id}|${f}`, game:'subject', label:'🔦 Who or what is the SUBJECT? Look at the picture!', cols:2,
+      big:() => `<div>${emo(s.emoji)}</div>`, line:() => `<div class="sent" style="font-size:1.5rem">${sentHTML(blank)}</div>` + (S.showEn ? `<div class="muted">${esc(en)}</div>` : ''),
+      fb:fbSent(ts, en, `The picture shows the subject: <b>${s.kana}</b>.`), sayAfter:tokKana(ts), words:[s.key, pr.a.key] },
+      wordChoice(s), ds.map(x => wordChoice(x)));
+  }
+  // particle pop
+  const kind = pick(['wa','wa','wo','ga','no']);
+  let ts, ans, why, en;
+  if (kind === 'wa'){ const s = pick(SUBJ_OK()), pr = pick(pairsOf(s)), f = pick(formsFor(s)); ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f)]; ans = 'は'; en = enAdj(s, pr.e1, f);
+    why = '<b>は</b> (say “wa”) comes after the SUBJECT — who or what the sentence is about.'; }
+  else if (kind === 'wo'){ const vb = V(pick(['taberu','nomu','yomu','kau','miru','suru'])), o = N(pick(vb.obj.split(' '))); const am = pick(['takusan','sukoshi']);
+    ts = [T(o.kana, o.kanji, 'obj', o.ro), PART('を'), { ...AMT[am] }, T(vb.ms + 'ました', vb.msK ? vb.msK + 'ました' : null, 'verb')]; ans = 'を'; en = amtEnglish(vb, o, am, false);
+    why = '<b>を</b> (say “o”) marks the thing you do the action to.'; }
+  else if (kind === 'ga'){ const o = N(pick(['hon','keeki','kukkii','ringo','mizu'])), am = pick(['takusan','sukoshi']); ts = [T(o.kana, o.kanji, 'obj', o.ro), PART('が'), { ...AMT[am] }, T('あります', null, 'verb', 'arimasu')]; ans = 'が'; en = amtEnglish(V('aru'), o, am, true);
+    why = '<b>が</b> marks the thing that EXISTS with あります (there is / there are).'; }
+  else { const D = [['hon','omoshiroi'],['kuruma','ii'],['inu','kowai'],['tokei','takai'],['kutsu','kakkoii']], [nid, aid] = pick(D), n = N(nid);
+    ts = [T('ともだち', null, 'subj', 'tomodachi'), PART('の'), SUBJ(n), PART('は'), ...adjTokens(A(aid), 'is')]; ans = 'の'; en = "My friend's " + n.gloss.split(' / ')[0] + ' is ' + A(aid).e1 + '.';
+    why = '<b>の</b> (say “no”) means “of” or “belongs to”: ともだちの ほん = my friend’s book.'; }
+  const idx = ts.findIndex(t => t.role === 'part' && t.k === ans && (ans !== 'は' || true)), blank = ts.map((t, i) => i === (kind === 'no' ? 1 : idx) ? { ...t, k:'＿', r:'__', role:'part' } : t);
+  const opts = ['は','が','を','の'], rom = { は:'wa', が:'ga', を:'o', の:'no' };
+  const choices = opts.map(p => ({ html:() => lay({ jp:p, ro:rom[p], en:'' }, ['en']), ok:p === ans }));
+  return { kind:'choice', cols:4, game:'subject', key:`subject|particle|${kind}|${tokKana(ts)}`, label:'🪄 Which little word fits in the blank?', big:() => sentHTML(blank), bigCls:'',
+    line:() => S.showEn ? esc(en) : '', choices, answer:opts.indexOf(ans), fb:fbSent(ts, en, why), sayAfter:tokKana(ts), words:[ts[0].id || 'particles'] };
+}
+
+/* ---------- Past-Tense Time Machine ---------- */
+const mk = (k, kj, suf) => T(k + suf, kj ? kj + suf : null, 'adj');
+const roSp = k => toRomaji(k).replace(/ja(nai|nakatta)/g, ' ja $1').replace(/([a-zāīūēō])(desu|deshita)\b/g, '$1 $2').replace(/(masen)(deshita)/, '$1 $2').replace(/^ /, '').replace(/ ja /g, ' ja ').replace(/\s+/g, ' ');
+const RULES = {
+  'i.was':'い-word → <b>drop the last い, add かった</b>, then です. (WAS = かった)', 'i.wasnt':'い-word → <b>drop い, add くなかった</b>, then です. (WASN’T = くなかった)', 'i.not':'い-word → <b>drop い, add くない</b>, then です.',
+  'ii.was':'Sneaky! いい is secretly <b>よい</b>, so it becomes <b>よかった</b>. Never いかったです ✗', 'ii.wasnt':'Sneaky! いい becomes <b>よ</b> → よくなかったです.', 'ii.not':'Sneaky! いい becomes <b>よ</b> → よくないです.',
+  'na.was':'な-words act like THINGS: です → <b>でした</b>.', 'na.wasnt':'な-words: じゃない → <b>じゃなかった</b>, then です.', 'na.not':'な-words: add <b>じゃないです</b>.',
+  'noun.was':'Things: です → <b>でした</b>. (Never がくせいました ✗)', 'noun.wasnt':'Things: じゃない → <b>じゃなかった</b>, then です.', 'noun.not':'Things: add <b>じゃないです</b>.',
+  'verb.was':'Actions: ます → <b>ました</b>.', 'verb.wasnt':'Actions: ません + でした = <b>ませんでした</b>. (Never ませんかった ✗)', 'verb.not':'Actions: ます → <b>ません</b>.'
+};
+function wrongForms(kind, w, target){
+  const out = [];
+  if (kind === 'adj' && w.team === 'i'){
+    const B = s => mk(w.kana, w.kanji, s), St = s => mk(w.stem, w.kstem, s), Naive = s => mk(w.kana.slice(0, -1), null, s);
+    if (target === 'was') out.push(B('でした'), B('かったです'), St('くなかったです'), St('かったでした'), ...(w.special ? [Naive('かったです')] : []));
+    if (target === 'wasnt') out.push(St('くないでした'), St('かったです'), B('くなかったです'), St('くなかったでした'));
+    if (target === 'not') out.push(B('じゃないです'), B('くないです'), St('じゃないです'), St('ないです'), St('かったです'));
+  } else if (kind === 'adj' || kind === 'noun'){
+    const B = s => mk(w.kana, w.kanji, s);
+    if (target === 'was') out.push(B('かったです'), B('ました'), B('じゃなかったです'), B('くなかったです'));
+    if (target === 'wasnt') out.push(B('くなかったです'), B('じゃないでした'), B('かったです'), B('じゃなかったでした'));
+    if (target === 'not') out.push(B('くないです'), B('ないです'), B('じゃないでした'), B('じゃなかったです'));
+  } else {
+    const M = s => mk(w.ms, w.msK, s);
+    if (target === 'was') out.push(M('でした'), M('ませんかった'), M('かったです'), M('ませんでした'), M('ます'));
+    if (target === 'wasnt') out.push(M('ませんかった'), M('ませんした'), M('ました'), M('ません'), M('ないでした'));
+    if (target === 'not') out.push(M('くないです'), M('じゃないです'), M('ませんでした'), M('ました'));
+  }
+  return out;
+}
+const fItem = ts => ({ html: () => lay({ jp: tokHTML(ts), ro: roSp(tokKana(ts)), en:'' }, ['en'], 'sm') });
+function genPast(){
+  const v = pick(['make','make','make','fix','fix','when']);
+  if (v === 'when'){
+    const s = pick(NOT_TIME()), pr = pick(pairsOf(s)), f = pick(['is','not','was','wasnt']), ts = [SUBJ(s), PART('は'), ...adjTokens(pr.a, f)], past = f === 'was' || f === 'wasnt', en = enAdj(s, pr.e1, f);
+    const choices = [{ html:() => `<span class="lay"><span class="jp">⏪ BEFORE</span><span class="en">${S.showEn ? 'was / wasn’t' : ''}</span></span>`, ok:past }, { html:() => `<span class="lay"><span class="jp">🌞 NOW</span><span class="en">${S.showEn ? 'is / is not' : ''}</span></span>`, ok:!past }];
+    return { kind:'choice', cols:2, game:'past', key:`past|when|${s.id}|${pr.a.id}|${f}`, label:'⏪ Did it happen BEFORE or is it NOW?', big:() => sentHTML(ts), bigCls:'', line:() => S.showEn ? '' : '', hearBtn:tokKana(ts),
+      choices, answer:past ? 0 : 1, fb:fbSent(ts, en, past ? 'Ends in <b>かった</b> / <b>でした</b> → it WAS (before).' : 'Ends in <b>です</b> → it IS (now).'), sayAfter:tokKana(ts), words:[pr.a.key] };
+  }
+  if (v === 'fix'){
+    const s = pick(NOT_TIME()), pr = pick(pairsOf(s)), f = pick(['was','wasnt','not']), right = adjTokens(pr.a, f), a = pr.a;
+    const kind = 'adj', ws = shuffle(wrongForms(kind, a, f)).filter(t => t.k !== right[0].k + 'です' && tokKana([t]) !== tokKana(right)).slice(0, 3);
+    const wrapS = ts => [SUBJ(s), PART('は'), ...ts], en = enAdj(s, pr.e1, f);
+    const rightS = wrapS(right);
+    const ch = ts => ({ html: () => lay({ jp: tokHTML(ts), ro: tokRo(ts.slice(0, 2)) + ' ' + roSp(tokKana(ts.slice(2))), en:'' }, ['en'], 'sm') });
+    return mkChoice({ key:`past|fix|${s.id}|${a.id}|${f}`, game:'past', label:'✅ Which sentence is CORRECT?', big:() => emo(s.emoji) + emo(a.emoji) + emo(FORM_ICON[f]), line:() => S.showEn ? esc(en) : '', cols:1,
+      fb:fbSent(rightS, en, RULES[(a.special ? 'ii' : a.team === 'na' ? 'na' : 'i') + '.' + f]), sayAfter:tokKana(rightS), words:[a.key, s.key] },
+      ch(rightS), ws.map(t => ch(wrapS([t]))));
+  }
+  // make: change the present form
+  const kind = pick(['adj','adj','adj','noun','verb','verb']);
+  let w, base, target, tokensFor, rkey;
+  if (kind === 'adj'){ w = pick(ADJ); target = pick(['was','wasnt','not']); base = adjTokens(w, 'is'); tokensFor = f => adjTokens(w, f); rkey = (w.special ? 'ii' : w.team === 'na' ? 'na' : 'i') + '.' + target; }
+  else if (kind === 'noun'){ w = N(pick(['gakusei','ame','sensei','tesuto','eiga','hon','inu','tomodachi'])); target = pick(['was','wasnt','not']); base = nounTokens(w, 'is'); tokensFor = f => nounTokens(w, f); rkey = 'noun.' + target; }
+  else { w = pick(VERB); target = pick(['was','wasnt','not']); base = verbTokens(w, 'masu'); tokensFor = f => verbTokens(w, { was:'mashita', wasnt:'masendeshita', not:'masen' }[f]); rkey = 'verb.' + target; }
+  const right = tokensFor(target), ws = shuffle(wrongForms(kind, w, target)).filter(t => tokKana([t]) !== tokKana(right) && (kind === 'verb' || true)).filter((t, i, arr) => arr.findIndex(u => u.k === t.k) === i).slice(0, 3);
+  const tn = { was:'⏪ WAS / DID  (past)', wasnt:'⏪🚫 WASN’T / DIDN’T  (past + not)', not:'🚫 IS NOT / DON’T  (not)' }[target];
+  const kn = { adj:'', noun:'', verb:'' };
+  const enb = kind === 'verb' ? { was:w.past, wasnt:'did not ' + w.base, not:'do not ' + w.base }[target] : kind === 'noun' ? { was:'was', wasnt:'was not', not:'is not' }[target] + ' …' : { was:'was ' + w.e1, wasnt:'was not ' + w.e1, not:'is not ' + w.e1 }[target];
+  return mkChoice({ key:`past|make|${w.key}|${target}`, game:'past', label:'⏪ Time Machine: change the word!', cols:2,
+    big:() => `<div>${emo(w.emoji)}</div><div class="sent" style="font-size:1.8rem">${lay({ jp:tokHTML(base), ro:roSp(tokKana(base)), en:'' }, ['en'], 'lg')}</div>`,
+    line:() => `<span class="tag" style="background:#ffd54a">Make it →</span> <b>${tn}</b>` + (S.showEn ? `<div class="muted">${esc(cap(enb))}</div>` : ''),
+    fb:fbSent(right, null, RULES[rkey] + (ws[0] ? `<br><span class="muted">Common mistake: ✗ ${esc(tokKana([ws[0]]))}</span>` : ''), false), sayAfter:tokKana(right), words:[w.key] },
+    fItem(right), ws.map(t => fItem([t])));
+}
+
+/* ---------- Team い or Team な ---------- */
+function genTeam(){
+  const v = pick(['sort','sort','sortf','sortf','which']);
+  if (v === 'which'){
+    const na = pick(ADJ.filter(a => a.team === 'na')), others = sample(ADJ.filter(a => a.team === 'i'), 3);
+    return mkChoice({ key:'team|which|' + na.id + '|' + others.map(a => a.id).sort().join(','), game:'team', label:'🏷️ Which word is Team な?', cols:2, big:() => emo('🟣'),
+      fb:() => `<div class="ans">${lay(itemOf(na), [], 'sm')}</div><div class="why">${na.sneaky ? na.sneaky : na.kana + ' does not end in い, so it is Team な.'} Team な: <b>${na.kana}です / ${na.kana}じゃないです</b></div>`, sayAfter:na.kana, words:[na.key] },
+      wordChoice(na), others.map(a => wordChoice(a)));
+  }
+  const a = pick(ADJ), team = a.team, form = v === 'sortf';
+  const shown = form ? { jp: tokHTML(adjTokens(a, 'is')), ro: roSp(tokKana(adjTokens(a, 'is'))), en:'' } : itemOf(a);
+  const cs = [{ html:() => `<span class="lay"><span class="jp" style="color:#0a8f7e">Team い</span><span class="en">${S.showEn ? 'drop い → くない' : ''}</span></span>`, ok:team === 'i' },
+              { html:() => `<span class="lay"><span class="jp" style="color:#6a49e0">Team な</span><span class="en">${S.showEn ? 'add じゃない' : ''}</span></span>`, ok:team === 'na' }];
+  return { kind:'choice', cols:2, game:'team', key:'team|' + v + '|' + a.id, label:'🏷️ Which team is this word on?', big:() => emo(a.emoji) + `<div class="qbig txt" style="font-size:2.4rem">${lay(shown, ['en'], 'lg')}</div>`, bigCls:'', hearBtn:a.kana,
+    choices:cs, answer:team === 'i' ? 0 : 1, words:[a.key], sayAfter:a.kana,
+    fb:() => { const nt = adjTokens(a, 'not'); return `<div class="ans">${lay(itemOf(a), [], 'sm')}</div><div class="why">${a.sneaky ? '⚠️ ' + a.sneaky + '<br>' : ''}${team === 'i' ? 'Ends in い → <b>Team い</b>. Not: <b>' + tokKana(nt) + '</b>' : 'Not an い-word → <b>Team な</b>. Not: <b>' + tokKana(nt) + '</b>'}</div>`; } };
+}
+
+/* ---------- Takusan or Sukoshi ---------- */
+function genAmount(){
+  const v = pick(['pile','pile','fill','fill','say']), [vid, oid] = pick(AMT_COMBOS), vb = V(vid), o = N(oid), amt = pick(['takusan','sukoshi']), isAru = vid === 'aru';
+  const cnt = amt === 'takusan' ? 14 + rnd(11) : 2 + rnd(3), pile = () => Array.from({ length:cnt }, (_, i) => `<span style="animation-delay:${i * 25}ms">${o.emoji}</span>`).join('');
+  const aItem = k => ({ html:() => lay({ jp:jpFmt(AMT_ITEMS[k].kana, AMT_ITEMS[k].kanji), ro:AMT_ITEMS[k].ro, en:AMT_ITEMS[k].en }, ['en']) , ok:k === amt });
+  const other = amt === 'takusan' ? 'sukoshi' : 'takusan', en = amtEnglish(vb, o, amt, isAru), ts = amtSentence(vb, o, amt, false, false);
+  if (v === 'pile') return { kind:'choice', cols:2, game:'amount', key:`amount|pile|${oid}|${cnt}`, label:'🧺 How much is there?', big:pile, bigCls:'pile', line:() => '', choices:[aItem('takusan'), aItem('sukoshi')], answer:amt === 'takusan' ? 0 : 1,
+    fb:() => `<div class="ans">${lay(itemOf(AMT_ITEMS[amt]), [], 'sm')}</div><div class="why">${amt === 'takusan' ? 'A big pile = <b>たくさん</b> (a lot).' : 'Just a few = <b>すこし</b> (a little).'}</div>`, sayAfter:AMT_ITEMS[amt].kana, words:['misc:' + amt] };
+  if (v === 'fill'){
+    const blank = ts.map(t => t.role === 'amt' ? { ...t, k:'＿＿＿', kj:null, r:'____' } : t);
+    return { kind:'choice', cols:2, game:'amount', key:`amount|fill|${vid}|${oid}|${cnt}`, label:'🍪 Fill the blank: たくさん or すこし?', big:pile, bigCls:'pile', line:() => `<div class="sent" style="font-size:1.6rem">${sentHTML(blank)}</div>` + (S.showEn ? `<div class="muted">${esc(en)}</div>` : ''),
+      choices:[aItem('takusan'), aItem('sukoshi')], answer:amt === 'takusan' ? 0 : 1, fb:fbSent(ts, en, 'たくさん = a lot · すこし = a little. It never changes!'), sayAfter:tokKana(ts), words:['misc:' + amt, vb.key] };
+  }
+  // say: pick the right Japanese sentence for the picture
+  const wrongS = [amtSentence(vb, o, other, false, false), amtSentence(vb, o, amt, false, Math.random() < .5).map(t => t.role === 'part' ? PART(t.k === 'を' ? 'が' : 'を') : t)];
+  const nv = isAru ? T('ありました', null, 'verb', 'arimashita') : T(vb.ms + 'ます', vb.msK ? vb.msK + 'ます' : null, 'verb'); wrongS.push([...ts.slice(0, -1), nv]);
+  const wrongSets = wrongS.filter(w => tokKana(w) !== tokKana(ts)).filter((w, i, arr) => arr.findIndex(u => tokKana(u) === tokKana(w)) === i).slice(0, 3);
+  while (wrongSets.length < 3) wrongSets.push(amtSentence(vb, o, other, true, false));
+  const ch = ts2 => ({ html:() => lay({ jp:tokHTML(ts2), ro:cap(tokRo(ts2)), en:'' }, ['en'], 'sm') });
+  return mkChoice({ key:`amount|say|${vid}|${oid}|${amt}`, game:'amount', label:'🍪 Which sentence matches the picture?', cols:1, big:pile, bigCls:'pile', line:() => S.showEn ? esc(en) : '',
+    fb:fbSent(ts, en, 'Check: the thing (を / が), how much, and the action ending!'), sayAfter:tokKana(ts), words:['misc:' + amt, vb.key, o.key] }, ch(ts), wrongSets.map(ch));
+}
+
+/* ---------- Verb Dash ---------- */
+function genVerb(){
+  const v = pick(['tense','tense','tense','form','form']);
+  if (v === 'tense'){
+    const vb = pick(VERB.filter(x => x.obj)), o = N(pick(vb.obj.split(' '))), t = pick([N('kinou'), N('kyou'), N('ototoi')]), yes = Math.random() < .55, past = t.t === 'past';
+    const end = past ? (yes ? 'ました' : 'ませんでした') : (yes ? 'ます' : 'ません');
+    const stem = T(vb.ms, vb.msK, 'verb'), timeT = T(t.kana, t.kanji, 'time', t.ro, true), objT = T(o.kana, o.kanji, 'obj', o.ro), full = [timeT, objT, PART('を'), T(vb.ms + end, vb.msK ? vb.msK + end : null, 'verb')];
+    const eng = cap(t.en) + ': ' + (past ? (yes ? vb.past : 'did not ' + vb.base) : (yes ? vb.base : 'do not ' + vb.base)) + ' ' + (o.enS.replace(/^the /, 'the ')) + '.';
+    const ends = ['ました','ませんでした','ます','ません'], en2 = { 'ました':'did', 'ませんでした':'did not', 'ます':'do', 'ません':'do not' };
+    const choices = ends.map(e => ({ html:() => lay({ jp:'〜' + e, ro:'-' + toRomaji(e).replace('masendeshita', 'masen deshita'), en:'' }, ['en']), ok:e === end }));
+    const sh = shuffle(choices);
+    return { kind:'choice', cols:2, game:'verb', key:`verb|tense|${vb.id}|${o.id}|${t.id}|${yes}`, label:'🏃 Pick the right ending!', big:() => emo(t.emoji) + emo(yes ? '✅' : '❌') + emo(o.emoji) + emo(vb.emoji),
+      line:() => `<div class="sent" style="font-size:1.6rem">${tokHTML([timeT, objT, PART('を')])}${jpFmt(vb.ms, vb.msK)}<b style="color:var(--coral)">＿＿</b></div>` + (S.showEn ? `<div class="muted">${esc(eng)}</div>` : ''),
+      choices:sh, answer:sh.findIndex(c => c.ok), fb:fbSent(full, eng, past ? (yes ? '<b>きのう / おととい</b> = before → <b>ました</b>.' : 'Before + NOT → <b>ませんでした</b>.') : (yes ? '<b>きょう</b> = now → <b>ます</b>.' : 'Now + NOT → <b>ません</b>.')), sayAfter:tokKana(full), words:[vb.key, o.key] };
+  }
+  const vb = pick(VERB), target = pick(['mashita','masendeshita','masu','masen']);
+  const right = verbTokens(vb, target), M = s => mk(vb.ms, vb.msK, s);
+  const others = ['mashita','masendeshita','masu','masen'].filter(x => x !== target).map(x => verbTokens(vb, x)[0]);
+  const extra = [M('ませんかった'), M('でした'), M('ませんした')];
+  const wr = [...sample(others, 2), pick(extra)];
+  const lab = { mashita:'⏪ PAST  (ました)', masendeshita:'⏪🚫 DIDN’T  (ませんでした)', masu:'🌞 NOW  (ます)', masen:'🚫 DON’T  (ません)' }[target];
+  return mkChoice({ key:`verb|form|${vb.id}|${target}`, game:'verb', label:'🏃 Say it politely!', cols:2, big:() => emo(vb.emoji) + `<div class="qbig txt" style="font-size:2.4rem">${lay(itemOf(vb), [], 'lg')}</div>`, bigCls:'',
+    line:() => `<span class="tag" style="background:#ffd54a">Make it →</span> <b>${lab}</b>`,
+    fb:fbSent(right, null, RULES['verb.' + target.replace('mashita', 'was').replace('masendeshita', 'wasnt').replace('masu', 'x').replace('masen', 'not')] || 'ます → ました (past) · ません (not) · ませんでした (didn’t)', false), sayAfter:tokKana(right), words:[vb.key] },
+    fItem(right), wr.map(t => fItem([t])));
+}
+
+/* ---------- Kanji Quest ---------- */
+const KANJI_POOL = () => [...ADJ.filter(a => a.kanji), ...VERB.filter(v => v.kanji), N('kinou'), N('kyou'), N('ototoi'), AMT_ITEMS.sukoshi];
+function genKanji(){
+  const pool = KANJI_POOL(), w = pick(pool), ds = distract(w, pool, 3), v = pick(['read','read','write','pic']);
+  const kj = x => jpFmt(x.kana, x.kanji, 'kanji');
+  if (v === 'read') return mkChoice({ key:'kanji|read|' + w.key, game:'kanji', label:'🈶 How do you READ this kanji word?', cols:2, big:() => kj(w), bigCls:'txt',
+    fb:() => `<div class="ans">${lay({ jp:rubyOf(w.kana, w.kanji), ro:w.ro, en:w.en }, [], 'sm')}</div>`, sayAfter:w.kana, words:[w.key] },
+    { html:() => lay({ jp:esc(w.kana), ro:w.ro, en:'' }, ['en']) }, ds.map(x => ({ html:() => lay({ jp:esc(x.kana), ro:x.ro, en:'' }, ['en']) })));
+  if (v === 'write') return mkChoice({ key:'kanji|write|' + w.key, game:'kanji', label:'🈶 Which kanji is this word?', cols:2, big:() => emo(w.emoji) + `<div class="qbig txt" style="font-size:2.4rem">${lay({ jp:esc(w.kana), ro:w.ro, en:w.en }, [], 'lg')}</div>`, bigCls:'', hearBtn:w.kana,
+    fb:() => `<div class="ans">${lay({ jp:rubyOf(w.kana, w.kanji), ro:w.ro, en:w.en }, [], 'sm')}</div>`, sayAfter:w.kana, words:[w.key] },
+    { html:() => `<span class="lay"><span class="jp">${esc(w.kanji)}</span></span>` }, ds.map(x => ({ html:() => `<span class="lay"><span class="jp">${esc(x.kanji)}</span></span>` })));
+  return mkChoice({ key:'kanji|pic|' + w.key, game:'kanji', label:'🈶 What does this kanji word mean?', cols:2, big:() => kj(w), bigCls:'txt', hearBtn:w.kana,
+    fb:() => `<div class="ans">${emo(w.emoji)} ${lay({ jp:rubyOf(w.kana, w.kanji), ro:w.ro, en:w.en }, [], 'sm')}</div>`, sayAfter:w.kana, words:[w.key] }, picChoice(w), ds.map(picChoice));
+}
+
+/* ---------- Kana Quiz ---------- */
+const LOOK = [['さ','ち','き'],['ぬ','め','ね','れ','わ'],['る','ろ'],['は','ほ','ま'],['い','り','こ'],['す','む'],['あ','お','め'],['う','ら'],['シ','ツ','ン','ソ'],['ク','ケ','タ'],['ア','マ','ヤ'],['ウ','フ','ワ'],['コ','ユ'],['ス','ヌ'],['ナ','メ'],['ミ','テ']];
+function kanaChoices(ch, pool, n = 3){
+  const look = (LOOK.find(g => g.includes(ch)) || []).filter(x => x !== ch && pool.includes(x)), out = [];
+  shuffle(look).slice(0, 2).forEach(x => out.push(x));
+  for (const x of shuffle(pool)){ if (out.length >= n) break; if (x !== ch && !out.includes(x) && toRomaji(x) !== toRomaji(ch)) out.push(x); }
+  return out.slice(0, n);
+}
+function genKanaQuiz(){
+  const kata = Math.random() < .4, easy = Math.random() < .75, base = easy ? QUIZ_HIRA_EASY : QUIZ_HIRA, h = pick(base), ch = kata ? toKata(h) : h;
+  const pool = base.map(x => kata ? toKata(x) : x), ro = toRomaji(h), script = kata ? 'katakana' : 'hiragana', v = pick(['ro','ro','hear','match','type']);
+  const big = c => () => `<span class="jp" style="font-size:1em">${esc(c)}</span>`;
+  const fbK = () => `<div class="ans">${esc(h)} ${esc(toKata(h))} = <b>${ro}</b></div>`;
+  if (v === 'ro'){
+    const ds = kanaChoices(ch, pool).map(toRomaji).filter((r, i, a) => r !== ro && a.indexOf(r) === i);
+    while (ds.length < 3){ const r = toRomaji(pick(pool)); if (r !== ro && !ds.includes(r)) ds.push(r); }
+    return mkChoice({ key:`kana|ro|${ch}`, game:'kanaquiz', label:`🔤 How do you say this ${script}?`, cols:2, big:big(ch), bigCls:'txt', fb:fbK, sayAfter:h, words:['kana:' + h] },
+      { html:() => `<span class="lay"><span class="jp" style="font-size:1.6em">${ro}</span></span>` }, ds.slice(0, 3).map(r => ({ html:() => `<span class="lay"><span class="jp" style="font-size:1.6em">${r}</span></span>` })));
+  }
+  if (v === 'hear') return mkChoice({ key:`kana|hear|${ch}`, game:'kanaquiz', label:'🎧 Which kana did you hear?', cols:2, big:() => emo('🎧'), speak:h, hearBtn:h, fb:fbK, sayAfter:h, words:['kana:' + h] },
+    { html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(ch)}</span></span>` }, kanaChoices(ch, pool).map(x => ({ html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(x)}</span></span>` })));
+  if (v === 'match'){
+    const toHiraBack = kata, show = kata ? toKata(h) : h, ansC = kata ? h : toKata(h), poolO = (kata ? base : base.map(toKata));
+    return mkChoice({ key:`kana|match|${show}`, game:'kanaquiz', label: kata ? '🔤 Which HIRAGANA is the same sound?' : '🔤 Which KATAKANA is the same sound?', cols:2, big:big(show), bigCls:'txt', fb:fbK, sayAfter:h, words:['kana:' + h] },
+      { html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(ansC)}</span></span>` }, kanaChoices(ansC, poolO).map(x => ({ html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(x)}</span></span>` })));
+  }
+  return mkChoice({ key:`kana|type|${ch}`, game:'kanaquiz', label:`🔤 Which ${script} says “${ro}”?`, cols:2, big:() => `<span class="jp">${ro}</span>`, bigCls:'txt', fb:fbK, sayAfter:h, words:['kana:' + h] },
+    { html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(ch)}</span></span>` }, kanaChoices(ch, pool).map(x => ({ html:() => `<span class="lay"><span class="jp" style="font-size:1.9em">${esc(x)}</span></span>` })));
+}
+
+/* ---------- Sound Rules Quiz (pronunciation) ---------- */
+const PARTICLE_Q = [['きのうは','kinō','は','wa',true],['わたしは','watashi','は','wa',true],['せんせいは','sensē','は','wa',true],['ケーキを','kēki','を','o',true],['みずを','mizu','を','o',true],
+  ['がっこうへ','gakkō','へ','e',true],['ごはん','go','は','ha',false],['はな','','は','ha',false],['はし','','は','ha',false]];
+function genPron(){
+  const opts = ['beats','beats','particle','particle','read','read']; if (TTS.can()) opts.push('pair','pair','pair','desu');
+  const v = pick(opts);
+  if (v === 'pair'){
+    const p = pick(SOUND_PAIRS), pickLong = Math.random() < .5, heard = pickLong ? p[1] : p[0];
+    const ch = k => ({ html:() => lay({ jp:esc(k), ro:toRomaji(k), en:'' }, ['en']) });
+    return mkChoice({ key:'pron|pair|' + p[0] + '|' + pickLong, game:'pron', label:'👂 Which one did you hear?', big:() => emo('🎧'), speak:heard, hearBtn:heard, cols:2,
+      fb:() => `<div class="ans">${esc(p[0])} = ${esc(p[2])}<br>${esc(p[1])} = ${esc(p[3])}</div><div class="why">Listen for the <b>${p[4]}</b>!</div>`, sayAfter:heard, words:['pron'] }, ch(heard), [ch(pickLong ? p[0] : p[1])]);
+  }
+  if (v === 'desu'){
+    const w = pick([['です','desu','dess'],['ます','masu','mass'],['あついです','atsui desu','atsui dess'],['たべます','tabemasu','tabemass']]);
+    return mkChoice({ key:'pron|desu|' + w[0], game:'pron', label:'🤫 How is it REALLY said?', big:() => `<span class="jp">${esc(w[0])}</span>`, bigCls:'txt', cols:2,
+      fb:() => `<div class="ans">${esc(w[0])} → ${w[2]}</div><div class="why">The last “u” is whispered — です sounds like <b>“dess”</b>.</div>`, sayAfter:w[0], words:['pron'] },
+      { html:() => `<span class="lay"><span class="jp" style="font-size:1.5em">${w[2]}</span><span class="en">whisper the u</span></span>` }, [{ html:() => `<span class="lay"><span class="jp" style="font-size:1.5em">${w[1].replace(/u\b/, 'oo')}</span><span class="en">say the u loudly</span></span>` }]);
+  }
+  if (v === 'particle'){
+    const [k, r, p, sound, isP] = pick(PARTICLE_Q), opts2 = p === 'は' ? ['wa','ha'] : p === 'を' ? ['o','wo'] : ['e','he'];
+    const hl = k.replace(p, `<mark style="background:#ffd54a;border-radius:6px">${p}</mark>`);
+    return mkChoice({ key:'pron|particle|' + k, game:'pron', label:`🪄 How do you SAY the highlighted ${p}?`, big:() => `<span class="jp">${hl}</span>`, bigCls:'txt', cols:2,
+      fb:() => `<div class="ans">${k.replace(p, '<b>' + p + '</b>')} → ${r} <b>${sound}</b></div><div class="why">${isP ? `As a helper word (particle), <b>${p}</b> sounds like “${sound}”.` : `Inside a word, <b>は</b> is just “ha”.`}</div>`, sayAfter:k, words:['pron'] },
+      { html:() => `<span class="lay"><span class="jp" style="font-size:1.8em">${sound}</span></span>` }, [{ html:() => `<span class="lay"><span class="jp" style="font-size:1.8em">${opts2.find(x => x !== sound)}</span></span>` }]);
+  }
+  if (v === 'beats'){
+    const w = pick([...ADJ, ...VERB, ...NOUN.filter(n => !n.kana.includes(' '))]), k = w.kana, n = moraCount(k);
+    const set = new Set([n]); [n - 1, n + 1, n + 2, n - 2].forEach(x => { if (x >= 1 && set.size < 4) set.add(x); });
+    const arr = [...set].filter(x => x !== n).map(x => ({ html:() => `<span class="lay"><span class="jp" style="font-size:2em">${x}</span></span>` }));
+    return mkChoice({ key:'pron|beats|' + w.key, game:'pron', label:'🥁 How many BEATS does it have?', big:() => `<span class="jp">${jpFmt(w.kana, w.kanji)}</span>`, bigCls:'txt', hearBtn:k, cols:2,
+      line:() => S.showRo ? esc(w.ro) : '', fb:() => `<div class="beats">${moraSplit(k).map(b => `<div class="beat on" style="background:var(--sun);color:#000">${esc(b)}</div>`).join('')}</div><div class="why">${n} beats! Remember: ん, っ and ー each get a beat, and small ゃゅょ stick to the kana before.</div>`, sayAfter:k, words:['pron'] },
+      { html:() => `<span class="lay"><span class="jp" style="font-size:2em">${n}</span></span>` }, arr.slice(0, 3));
+  }
+  // read: pick the correct romaji for a tricky word
+  const cands = [...ADJ, ...VERB, ...NOUN].filter(w => /[ゃゅょっー]|おお|う$|うき|ょう|ゅう|ええ/.test(w.kana) || /[ゃゅょっー]/.test(w.kana)).filter(w => !w.kana.includes(' '));
+  const w = pick(cands.length ? cands : ADJ), right = w.ro;
+  const mut = new Set(); const bad = r => r.replace(/ō/g, 'o').replace(/ū/g, 'u').replace(/ē/g, 'e').replace(/ī/g, 'i');
+  mut.add(bad(right)); mut.add(right.replace(/kk/g, 'k').replace(/tt/g, 't').replace(/ss/g, 's').replace(/pp/g, 'p')); mut.add(right.replace(/ky/g, 'kiy').replace(/sh/g, 'si').replace(/ch/g, 'ti').replace(/j/g, 'zy'));
+  mut.add(right.replace(/o/, 'ō')); mut.add(right.replace(/i(?=[^i]*$)/, 'ī'));
+  const wr = [...mut].filter(x => x !== right && x.length).slice(0, 3);
+  if (wr.length < 2) return genPron();
+  return mkChoice({ key:'pron|read|' + w.key, game:'pron', label:'🔤 Which romaji matches the sound?', big:() => `<span class="jp">${jpFmt(w.kana, w.kanji)}</span>`, bigCls:'txt', hearBtn:w.kana, cols:2,
+    fb:() => `<div class="ans">${esc(w.kana)} = <b>${esc(right)}</b></div><div class="why">A bar (ō) = hold it long · double letter (kk, tt) = small っ pause.</div>`, sayAfter:w.kana, words:['pron'] },
+    { html:() => `<span class="lay"><span class="jp" style="font-size:1.4em">${esc(right)}</span></span>` }, wr.map(x => ({ html:() => `<span class="lay"><span class="jp" style="font-size:1.4em">${esc(x)}</span></span>` })));
+}
+
+/* ---------- registry of games ---------- */
+const GAMES = [
+  { id:'sentence', name:'Sentence Train', emoji:'🚂', color:'#ffd9a8', tag:'Build sentences: SUBJECT + は + describing word', gen:genSentence, quest:true, star:true },
+  { id:'subject', name:'Subject Spotlight', emoji:'🔦', color:'#cfe0ff', tag:'Find the subject! Who or what is it about?', gen:genSubject, quest:true, star:true },
+  { id:'past', name:'Past-Tense Time Machine', emoji:'⏪', color:'#e3d8ff', tag:'is · is not · was · wasn’t', gen:genPast, quest:true },
+  { id:'picture', name:'Picture Pop', emoji:'🫧', color:'#c9f2f0', tag:'See a picture, pop the right word', gen:genPicture, quest:true },
+  { id:'read', name:'Reading Rocket', emoji:'🚀', color:'#ffd5ea', tag:'Read the Japanese, find the picture', gen:genRead, quest:true },
+  { id:'listen', name:'Sound Detective', emoji:'🎧', color:'#fff0a8', tag:'Listen, then choose', gen:genListen, quest:true, voice:true },
+  { id:'spell', name:'Kana Builder', emoji:'🧱', color:'#c9f2c7', tag:'Spell words with kana tiles', gen:genSpell, quest:true },
+  { id:'team', name:'Team い or Team な?', emoji:'🏷️', color:'#d9d2ff', tag:'Sort describing words', gen:genTeam, quest:true },
+  { id:'amount', name:'Takusan or Sukoshi', emoji:'🍪', color:'#ffe0b8', tag:'A lot or a little?', gen:genAmount, quest:true },
+  { id:'verb', name:'Verb Dash', emoji:'🏃', color:'#ffcfc7', tag:'ます · ました · ません · ませんでした', gen:genVerb, quest:true },
+  { id:'kanji', name:'Kanji Quest', emoji:'🈶', color:'#f3e0c2', tag:'Read & match kanji', gen:genKanji, quest:true },
+  { id:'kanaquiz', name:'Kana Quiz', emoji:'🔤', color:'#d4f0d4', tag:'Hiragana & katakana', gen:genKanaQuiz, quest:true },
+  { id:'pron', name:'Sound Rules Quiz', emoji:'🎤', color:'#ffe9a8', tag:'Long vowels, small っ, は=wa…', gen:genPron, quest:true },
+  { id:'memory', name:'Memory Match', emoji:'🃏', color:'#cfe9ff', tag:'Flip cards, find pairs', special:true },
+  { id:'write', name:'Writing Dojo', emoji:'✍️', color:'#ffd9d9', tag:'Trace & write Japanese', special:true }
+];
+const gameById = id => GAMES.find(g => g.id === id);
+
+/* ---------- round builder: fresh questions, never the same set twice ---------- */
+const avgStrength = ids => { const a = (ids || []).map(strength); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 2; };
+function collect(gen, want){
+  const cand = new Map(); let tries = 0;
+  while (cand.size < want && tries++ < want * 12){ let q; try { q = gen(); } catch (e) { console.error(e); continue; } if (q && !cand.has(q.key)) cand.set(q.key, q); }
+  return [...cand.values()];
+}
+function buildRound(gen, n = 10, exclude = new Set()){
+  const all = collect(gen, Math.max(n * 8, 70)).filter(q => !exclude.has(q.key));
+  const fresh = all.filter(q => !ST.seen[q.key]), chosen = [], f = fresh.slice();
+  while (chosen.length < n && f.length){
+    const ws = f.map(q => 1 + (5 - avgStrength(q.words)) * 0.9), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0;
+    while (i < ws.length - 1 && (r -= ws[i]) > 0) i++;
+    chosen.push(f.splice(i, 1)[0]);
+  }
+  if (chosen.length < n){ // pool used up: bring back the questions seen longest ago
+    const old = all.filter(q => ST.seen[q.key]).sort((a, b) => ST.seen[a.key] - ST.seen[b.key]);
+    chosen.push(...old.slice(0, n - chosen.length));
+  }
+  return shuffle(chosen);
+}
+function questGames(){ return GAMES.filter(g => g.quest && (!g.voice || TTS.can())); }
+function buildQuest(n = 10){
+  const gs = shuffle(questGames()), qs = [], used = new Set();
+  for (let i = 0; i < n; i++){
+    const g = gs[i % gs.length], q = buildRound(g.gen, 1, used)[0]; if (!q) continue; used.add(q.key); qs.push(q);
+  }
+  return qs;
+}
+
+'use strict';
+/* =====================================================================
+   UI: router, top bar, home, game engine (choice + tile-building), results
+   ===================================================================== */
+const ACT = {};              // click actions:  data-act="name"
+const VIEWS = {};            // screens
+let view = { name:'home' };  // current screen
+let G = null;                // current round
+
+const PRAISE = ['せいかい！ Correct!','すごい！ Awesome!','やったね！ You did it!','かんぺき！ Perfect!','いいね！ Nice!','さすが！ Wow!','よくできました！ Well done!'];
+const OOPS = ['おしい！ So close!','だいじょうぶ！ You will get it next time!','もういちど！ Try again soon!','がんばって！ Keep going!'];
+const TIPS = [
+  ['がんばって！','ganbatte','Do your best!'], ['すごい！','sugoi','Amazing!'], ['もういっかい！','mō ikkai','One more time!'], ['やったね！','yatta ne','You did it!'],
+  ['いっしょに べんきょうしよう！','issho ni benkyō shiyō','Let’s study together!'], ['たのしいね！','tanoshii ne','This is fun!']
+];
+const FACTS = [
+  'The SUBJECT is who or what the sentence is about. In Japanese, は goes right after it!', 'WAS = かった and WASN’T = くなかった. Only いい is sneaky: it becomes よ!',
+  'Say です like “dess” — whisper the u!', 'Little っ is a silent beat. かた → かった. Feel the tiny pause!', 'たくさん = a lot, すこし = a little. They never change!',
+  'は says “wa” and を says “o” when they are helper words.', 'きれい looks like an い-word but it is Team な!'
+];
+
+/* ---------- router ---------- */
+function go(name, p = {}){
+  TTS.stop(); closeModal(); view = { name, ...p };
+  $('#screen').innerHTML = ''; renderTop(); (VIEWS[name] || VIEWS.home)(view); window.scrollTo(0, 0);
+}
+function refresh(){ renderTop(); if (view.refresh) view.refresh(); else go(view.name, view); }
+
+/* ---------- top bar ---------- */
+function renderTop(){
+  const lvl = levelOf(ST.prof.xp), lo = levelStart(lvl), hi = levelStart(lvl + 1), pct = Math.round((ST.prof.xp - lo) / (hi - lo) * 100);
+  const tog = (k, key, label, title) => { const [a, ...r] = label.split(' '); return `<button class="chip tog ${S[key] ? 'on' : 'off'}" data-act="layer" data-k="${key}" aria-pressed="${S[key]}" title="${title}" aria-label="${title}"><b>${a}</b><span class="lbl">${r.join(' ')}</span></button>`; };
+  $('#top').innerHTML = `
+    <button class="brand" data-act="home" aria-label="Home"><span class="fox">🦊</span><span style="text-align:left">Nihongo Quest<small>にほんご クエスト</small></span></button>
+    <div class="chips">
+      <span class="chip lvl" title="${esc(levelName(lvl))}">Lv ${lvl}</span><div class="xpbar" title="${ST.prof.xp} XP"><i style="width:${pct}%"></i></div>
+      <span class="chip fire" title="Days in a row">🔥 ${ST.prof.streak}</span><span class="chip" title="Stars collected">⭐ ${ST.prof.stars}</span>
+    </div>
+    <div class="chips" role="group" aria-label="Show or hide">
+      ${tog('layer', 'showJp', 'あ Japanese', 'Show / hide Japanese letters')}${tog('layer', 'showRo', 'Aa Romaji', 'Show / hide romaji (English letters for Japanese sounds)')}${tog('layer', 'showEn', 'EN English', 'Show / hide English')}
+      <button class="iconbtn" data-act="music" aria-label="Music" title="Music on/off">${S.music ? '🎵' : '🔇'}</button>
+      <button class="iconbtn" data-act="settings" aria-label="Settings" title="Settings">⚙️</button>
+    </div>`;
+}
+ACT.home = () => go('home');
+ACT.layer = el => {
+  const k = el.dataset.k, on = [S.showJp, S.showRo, S.showEn].filter(Boolean).length;
+  if (S[k] && on === 1){ toast('Keep at least one on! 👀'); return; }
+  S[k] = !S[k]; save(); sfx('tap'); refresh();
+};
+ACT.music = () => { S.music = !S.music; save(); Snd.music(); renderTop(); if (S.music) sfx('pop'); };
+
+/* ---------- home ---------- */
+function mastered(){ return Object.values(ST.mastery).filter(m => m.s >= 3).length; }
+VIEWS.home = () => {
+  const lvl = levelOf(ST.prof.xp), tip = pick(TIPS), name = S.name ? esc(S.name) : 'friend';
+  const voiceMsg = TTS.status() === 'missing' || TTS.status() === 'none';
+  const gcard = g => `<button class="gcard ${g.star ? 'star' : ''}" style="--gc:${g.color}" data-act="game" data-id="${g.id}"><span class="ge emo">${g.emoji}</span><b>${g.name}</b><span>${g.tag}</span>${g.star ? '<i class="new">⭐ SUBJECTS</i>' : ''}</button>`;
+  $('#screen').innerHTML = `
+    ${voiceMsg ? `<div class="banner">🔇 This browser has no Japanese voice yet. Try Chrome, Edge or Safari (or add a Japanese voice in your device settings). Everything else still works!</div>` : ''}
+    <div class="card hero">
+      <div class="mascot" data-act="mascot" role="button" aria-label="Tap the fox">🦊</div>
+      <div class="grow"><div class="bubble" id="bubble"><div class="title" style="font-size:1.3rem">${tip[0]}</div><div class="muted" style="font-weight:800">${tip[1]} = ${tip[2]}</div></div>
+        <div class="row" style="margin-top:10px"><span class="chip lvl">Level ${lvl} · ${esc(levelName(lvl))}</span><span class="chip">📚 ${mastered()} words mastered</span></div>
+        <div class="sub" style="margin-top:8px">Hi ${name}! ${esc(pick(FACTS))}</div></div>
+    </div>
+    <div style="height:14px"></div>
+    <button class="cta" data-act="quest"><div><b>▶ Today’s Quest</b><span>10 mixed challenges — brand-new questions every time!</span></div><div class="play emo">🗺️</div></button>
+
+    <div class="section">⭐ Subject Power <small>sentences are built around the SUBJECT</small></div>
+    <div class="grid gcards">${GAMES.filter(g => g.star).map(gcard).join('')}
+      <div class="card" style="grid-column:span 2"><b>Parts of a sentence</b><div class="legend"><span class="lg r-subj">🔵 SUBJECT (who/what)</span><span class="lg r-part">🟡 は marker</span><span class="lg r-adj">🟢 describing word / action</span><span class="lg r-end">⚪ です ending</span><span class="lg r-amt">🩷 how much</span></div>
+      <div class="muted" style="margin-top:6px;font-weight:700">ぞう <b>は</b> おおきい <b>です</b> = The elephant is big. Look for the colors in every sentence!</div></div></div>
+
+    <div class="section">🎮 More Games <small>new questions every round</small></div>
+    <div class="grid gcards">${GAMES.filter(g => !g.star).map(gcard).join('')}</div>
+
+    <div class="section">📖 Learn & Practice</div>
+    <div class="grid gcards">
+      <button class="gcard" style="--gc:#fff3c4" data-act="book"><span class="ge emo">📚</span><b>Word Book</b><span>Hear every word, see all forms, record yourself</span></button>
+      <button class="gcard" style="--gc:#ffe0ef" data-act="kanalab"><span class="ge emo">🔤</span><b>Kana Lab</b><span>Hiragana & katakana charts with sound</span></button>
+      <button class="gcard" style="--gc:#d4f5ff" data-act="pron"><span class="ge emo">🎤</span><b>Sound Lab</b><span>Pronunciation rules, beats & tricky sounds</span></button>
+      <button class="gcard" style="--gc:#ffe9a8" data-act="trophies"><span class="ge emo">🏆</span><b>Trophies</b><span>${Object.keys(ST.badges).length}/${BADGES.length} earned</span></button>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:26px;font-size:.85rem;font-weight:700">Your progress is saved on this device only. 🔒 No accounts, no tracking.</p>`;
+};
+ACT.mascot = () => {
+  const t = pick(TIPS); sfx('pop'); $('#bubble').innerHTML = `<div class="title" style="font-size:1.3rem">${t[0]}</div><div class="muted" style="font-weight:800">${t[1]} = ${t[2]}</div>`; say(t[0]);
+  const r = $('.mascot').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 24, ['⭐','🌸']);
+};
+ACT.quest = () => startQuest();
+ACT.game = el => startGame(el.dataset.id);
+ACT.book = () => go('book'); ACT.kanalab = () => go('kanalab'); ACT.pron = () => go('pron'); ACT.trophies = () => go('trophies');
+
+/* ---------- starting a round ---------- */
+function startGame(id){
+  Snd.wake(); const g = gameById(id);
+  if (id === 'memory') return startMemory();
+  if (id === 'write') return startWrite();
+  if (g.voice && !TTS.can()) toast('🔇 This game needs a Japanese voice. Try Chrome, Edge or Safari!', 3600);
+  begin({ title:g.name, emoji:g.emoji, game:id, qs:buildRound(g.gen, 10), again:() => startGame(id) });
+}
+function startQuest(){ Snd.wake(); begin({ title:'Today’s Quest', emoji:'🗺️', game:'quest', qs:buildQuest(10), again:startQuest }); }
+function begin(o){
+  G = { ...o, i:0, score:0, combo:0, best:0, xp:0, missed:[], results:[], answered:false, picked:null, tries:0, b:{ placed:[], bad:[] }, lvl0:levelOf(ST.prof.xp) };
+  sfx('whoosh'); go('play', { refresh:drawQ }); showQ();
+}
+VIEWS.play = () => {
+  $('#screen').innerHTML = `<div class="ptop"><button class="iconbtn" data-act="quit" aria-label="Back">✕</button><div class="progress"><i id="pbar"></i></div><div class="score" id="pscore"></div><div class="combo" id="pcombo"></div></div><div id="q"></div>`;
+};
+ACT.quit = () => { if (confirm('Leave this round?')){ go('home'); } };
+function showQ(){
+  const q = G.qs[G.i]; markSeen(q.key); G.answered = false; G.picked = null; G.tries = 0; G.b = { placed:[], bad:[] }; G.hint = '';
+  drawQ(); if (S.auto && q.speak) setTimeout(() => { if (G && G.qs[G.i] === q) say(q.speak); }, 350);
+}
+const audioRow = (t, rec) => t ? `<div class="audiorow"><button class="say" data-act="hear" data-t="${esc(t)}" aria-label="Listen">🔊 Listen</button><button class="say slow" data-act="hear" data-t="${esc(t)}" data-slow="1" aria-label="Listen slowly">🐢 Slow</button></div>` : '';
+function drawQ(){
+  if (!G || view.name !== 'play') return;
+  const q = G.qs[G.i], n = G.qs.length;
+  $('#pbar').style.width = ((G.i + (G.answered ? 1 : 0)) / n * 100) + '%';
+  $('#pscore').textContent = `⭐ ${G.score}/${n}`; $('#pcombo').textContent = G.combo >= 2 ? `🔥 x${G.combo}` : '';
+  let html = `<div class="card qcard"><div class="qlabel">${val(q.label)}</div><div class="qbig ${q.bigCls || ''}">${val(q.big)}</div><div class="qline">${val(q.line) || ''}</div>${audioRow(q.hearBtn)}</div>`;
+  html += q.kind === 'choice' ? choicesHTML(q) : buildHTML(q);
+  if (G.answered) html += fbHTML(q);
+  $('#q').innerHTML = html;
+  if (G.answered){ const fb = $('#fb'); if (fb) setTimeout(() => fb.scrollIntoView({ block:'nearest', behavior:'smooth' }), 80); }
+}
+function choicesHTML(q){
+  return `<div class="choices c${q.cols || 2} ${q.skin === 'bubbles' ? 'bubbles' : ''} ${G.answered ? 'locked' : ''}">` + q.choices.map((c, i) => {
+    let cls = c.cls || '';
+    if (G.answered){ if (i === q.answer) cls += ' good'; else if (i === G.picked) cls += ' bad'; else cls += ' dim'; }
+    return `<button class="choice ${cls}" data-act="pick" data-i="${i}"><span class="k">${i + 1}</span>${val(c.html)}</button>`;
+  }).join('') + `</div>`;
+}
+ACT.pick = el => {
+  if (G.answered) return; const q = G.qs[G.i], i = +el.dataset.i; G.picked = i; finishQ(i === q.answer, true);
+};
+
+/* ----- tile building ----- */
+function tileInner(q, t){
+  const ro = S.showRo ? `<small>${esc(t.ro || toRomaji(t.k))}</small>` : '';
+  if (q.tileMode === 'kana') return `<span>${esc(t.k)}</span>${/^[っッー]$/.test(t.k) ? '' : ro}`;
+  return `<span>${t.html || jpFmt(t.k, t.kj)}</span>${ro}`;
+}
+function tileBtn(q, t, where){
+  const bad = G.b.bad.includes(t.id) ? ' wrong' : '', ok = G.answered && G.ok ? ' ok' : '';
+  return `<button class="tile r-${t.role || 'misc'}${bad}${ok}" data-act="${where === 'slot' ? 'unplace' : 'place'}" data-id="${t.id}">${tileInner(q, t)}</button>`;
+}
+function buildHTML(q){
+  const placed = G.b.placed, byId = id => q.tiles.find(t => t.id === id);
+  const slots = placed.length ? placed.map(id => tileBtn(q, byId(id), 'slot')).join('') : `<span class="muted" style="font-weight:800">Tap the tiles in the right order ⬇</span>`;
+  const bank = q.tiles.filter(t => !placed.includes(t.id)).map(t => tileBtn(q, t, 'bank')).join('');
+  return `<div class="slots ${G.answered && G.ok ? 'ok' : ''}">${slots}</div><div class="hintline">${G.hint || ''}</div><div class="bank ${G.answered ? 'locked' : ''}">${G.answered ? '' : bank}</div>
+    ${G.answered ? '' : `<div class="buildbtns"><button class="btn white small" data-act="clear">↺ Start over</button><button class="btn green" data-act="check" ${placed.length ? '' : 'disabled'}>Check ✔</button></div>`}`;
+}
+ACT.place = el => {
+  if (G.answered) return; const q = G.qs[G.i], t = q.tiles.find(t => t.id === +el.dataset.id); G.b.placed.push(t.id); G.b.bad = []; G.hint = '';
+  sfx('tap'); if (S.auto && !/^[っッー]$/.test(t.say || t.k) && q.tileMode === 'kana') TTS.speak(t.say || t.k, .9); drawQ();
+};
+ACT.unplace = el => { if (G.answered) return; G.b.placed = G.b.placed.filter(id => id !== +el.dataset.id); G.b.bad = []; G.hint = ''; sfx('tap'); drawQ(); };
+ACT.clear = () => { G.b = { placed:[], bad:[] }; G.hint = ''; sfx('tap'); drawQ(); };
+ACT.check = () => {
+  if (G.answered) return; const q = G.qs[G.i], texts = G.b.placed.map(id => q.tiles.find(t => t.id === id).k);
+  if (q.solutions.some(s => s.length === texts.length && s.every((x, i) => x === texts[i]))){ finishQ(true, G.tries === 0); return; }
+  G.tries++; sfx('bad');
+  if (G.tries >= 2){ finishQ(false); return; }
+  // show which tiles are in the wrong place (compared with the closest answer)
+  const best = q.solutions.map(s => ({ s, score:texts.filter((x, i) => s[i] === x).length })).sort((a, b) => b.score - a.score)[0].s;
+  G.b.bad = G.b.placed.filter((id, i) => q.tiles.find(t => t.id === id).k !== best[i]);
+  G.hint = texts.length < best.length ? '🤔 Almost! You need more tiles.' : '🤔 Not quite — the red tiles are in the wrong spot. Try again!'; drawQ();
+};
+
+/* ----- feedback ----- */
+function fbHTML(q){
+  const last = G.i === G.qs.length - 1, ok = G.ok;
+  const head = ok ? pick(PRAISE) + (G.combo >= 3 ? `  🔥 x${G.combo}` : '') : pick(OOPS);
+  return `<div class="fb ${ok ? 'good' : 'bad'}" id="fb"><h3>${ok ? '✅' : '💡'} ${head}</h3>${val(q.fb) || ''}
+    ${audioRow(q.sayAfter)}
+    <div class="nextrow"><button class="btn ${ok ? 'green' : 'blue'}" data-act="next">${last ? 'Finish 🏁' : 'Next ➜'}</button></div></div>`;
+}
+ACT.hear = el => { sfx('tap'); TTS.speak(el.dataset.t, el.dataset.slow ? 0.5 : undefined); if (!TTS.can()) toast('🔇 No Japanese voice found on this device.'); };
+function finishQ(ok, first = true){
+  const q = G.qs[G.i]; G.answered = true; G.ok = ok; G.hint = '';
+  (q.words || []).forEach(w => bump(w, ok)); G.results.push({ q, ok });
+  const before = G.xp;
+  if (ok){
+    G.score++; G.combo++; G.best = Math.max(G.best, G.combo); G.xp += (first ? 10 : 5) + Math.min(10, (G.combo - 1) * 2);
+    ST.prof.correct[q.game] = (ST.prof.correct[q.game] || 0) + 1; sfx('good', G.combo); if (G.combo >= 3) setTimeout(() => sfx('combo', G.combo), 330);
+    const ch = $('.choice.good') || $('.slots') || $('.qcard'); const r = ch && ch.getBoundingClientRect ? ch.getBoundingClientRect() : { left:innerWidth / 2, top:200, width:0, height:0 };
+    FX.burst(r.left + r.width / 2, r.top + r.height / 2, 28 + Math.min(G.combo, 8) * 4, ['⭐','✨','🌸']);
+  } else { G.combo = 0; G.missed.push(q); sfx('bad'); }
+  save(); drawQ();
+  if (S.auto && q.sayAfter) setTimeout(() => { if (G && G.qs[G.i] === q && G.answered) TTS.speak(q.sayAfter, .8); }, ok ? 700 : 900);
+}
+ACT.next = () => {
+  if (!G || !G.answered) return; TTS.stop(); sfx('tap');
+  if (G.i < G.qs.length - 1){ G.i++; showQ(); window.scrollTo(0, 0); } else finishRound();
+};
+
+/* ---------- progress, streak, badges ---------- */
+const BADGES = [
+  ['first','🌱','First Steps','Finish your first round',p => p.rounds >= 1], ['perfect','💯','Perfect Round','Get every answer right',p => p.perfects >= 1],
+  ['combo5','🔥','Combo x5','5 right in a row',p => p.bestCombo >= 5], ['combo10','⚡','Unstoppable','10 right in a row',p => p.bestCombo >= 10],
+  ['streak3','📅','3-Day Streak','Play 3 days in a row',p => p.streak >= 3], ['streak7','🏅','7-Day Streak','Play 7 days in a row',p => p.streak >= 7],
+  ['rounds10','🎮','10 Rounds','Finish 10 rounds',p => p.rounds >= 10], ['rounds30','🏆','30 Rounds','Finish 30 rounds',p => p.rounds >= 30],
+  ['sentence','🚂','Train Conductor','Build 15 sentences',p => (p.correct.sentence || 0) >= 15], ['subject','🔦','Subject Star','20 right in Subject Spotlight',p => (p.correct.subject || 0) >= 20],
+  ['past','⏪','Past-Tense Pro','20 right in Time Machine',p => (p.correct.past || 0) >= 20], ['amount','🍪','Cookie Counter','15 right in Takusan or Sukoshi',p => (p.correct.amount || 0) >= 15],
+  ['verb','🏃','Verb Hero','20 right in Verb Dash',p => (p.correct.verb || 0) >= 20], ['kana','🔤','Kana Master','30 right in Kana Quiz',p => (p.correct.kanaquiz || 0) >= 30],
+  ['kanji','🈶','Kanji Explorer','15 right in Kanji Quest',p => (p.correct.kanji || 0) >= 15], ['write','✍️','Brush Master','Finish 10 writing words',p => p.writes >= 10],
+  ['voice','🎤','Great Speaker','Record yourself 5 times',p => p.recs >= 5], ['memory','🃏','Memory Champion','Win Memory Match in 10 moves or fewer',p => p.bestMemory > 0 && p.bestMemory <= 10],
+  ['words10','📚','10 Words Mastered','Master 10 words',() => mastered() >= 10], ['words40','🎓','40 Words Mastered','Master 40 words',() => mastered() >= 40]
+];
+function touchDay(){
+  const p = ST.prof, t = today(); if (p.last === t) return;
+  const y = new Date(); y.setDate(y.getDate() - 1); const ys = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+  p.streak = p.last === ys ? p.streak + 1 : 1; p.last = t;
+}
+function checkBadges(){
+  const got = []; BADGES.forEach(b => { if (!ST.badges[b[0]] && b[4](ST.prof)){ ST.badges[b[0]] = Date.now(); got.push(b); } }); return got;
+}
+function awardRound({ title, game, ok, total, xp, best, stars, missed, again, extra }){
+  const p = ST.prof; p.xp += xp; p.stars += stars; p.rounds++; if (ok === total) p.perfects++; p.bestCombo = Math.max(p.bestCombo, best || 0); p.played[game] = (p.played[game] || 0) + 1; touchDay();
+  const lvl0 = levelOf(p.xp - xp), lvl1 = levelOf(p.xp), badges = checkBadges(); save();
+  go('results', { r:{ title, game, ok, total, xp, best, stars, missed, again, extra, levelUp:lvl1 > lvl0 ? lvl1 : 0, badges } });
+}
+function finishRound(){
+  const total = G.qs.length, ok = G.score, stars = ok >= total * .9 ? 3 : ok >= total * .7 ? 2 : ok >= total * .4 ? 1 : 0, xp = G.xp + stars * 10 + (ok === total ? 20 : 0);
+  awardRound({ title:G.title, game:G.game, ok, total, xp, best:G.best, stars, missed:G.missed, again:G.again });
+}
+VIEWS.results = ({ r }) => {
+  const msgs = ['Keep practicing — every try makes you stronger! 💪','Nice work! You are getting it! 🌟','Great job! Almost perfect! 🎉','PERFECT! You are a Japanese superstar! 🏆'];
+  $('#screen').innerHTML = `<div class="card res"><div class="title">${r.emoji || ''} ${esc(r.title)} complete!</div>
+    <div class="stars" id="stars">${[0,1,2].map(i => `<span class="s emo">⭐</span>`).join('')}</div>
+    <div class="bigscore">${r.ok} / ${r.total}</div>
+    <div class="statrow"><div class="stat">✨ +${r.xp} XP</div>${r.best ? `<div class="stat">🔥 Best combo x${r.best}</div>` : ''}${r.extra ? `<div class="stat">${r.extra}</div>` : ''}</div>
+    <div class="bubble" style="display:inline-block;margin:6px 0 4px"><b>${msgs[r.stars]}</b></div>
+    ${r.levelUp ? `<div class="card" style="background:var(--sun);margin:12px auto;max-width:420px"><div class="title">🎊 LEVEL UP! 🎊</div><div style="font-weight:900">Level ${r.levelUp} · ${esc(levelName(r.levelUp))}</div></div>` : ''}
+    ${r.badges.length ? `<div class="row center" style="margin:10px 0">${r.badges.map(b => `<div class="badge"><span class="emo">${b[1]}</span><b>New trophy!</b><span>${esc(b[2])}</span></div>`).join('')}</div>` : ''}
+    <div class="row center" style="margin-top:12px"><button class="btn big green" data-act="again">▶ Play again <span style="font-size:.8rem;font-weight:800">(new questions!)</span></button><button class="btn big white" data-act="home">🏠 Home</button></div>
+    ${r.missed && r.missed.length ? `<div class="section" style="justify-content:center">🔁 Let’s review these</div><div class="review">${r.missed.map(q => `<div class="revitem"><div class="grow">${val(q.fb) || ''}</div>${q.sayAfter ? `<button class="say" data-act="hear" data-t="${esc(q.sayAfter)}">🔊</button>` : ''}</div>`).join('')}</div>` : ''}
+  </div>`;
+  const starEls = $$('#stars .s'); sfx(r.stars >= 2 ? 'win' : 'pop');
+  for (let i = 0; i < r.stars; i++) setTimeout(() => { starEls[i].classList.add('on'); sfx('star', i); }, 500 + i * 450);
+  if (r.stars >= 2) setTimeout(() => FX.rain(['⭐','🎉','🌸','🍪']), 600);
+  if (r.badges.length) setTimeout(() => sfx('badge'), 1700);
+  if (r.levelUp) setTimeout(() => { sfx('win'); FX.burst(innerWidth / 2, 200, 90, ['🎊','⭐']); }, 1200);
+  window.__again = r.again;
+};
+ACT.again = () => { if (window.__again) window.__again(); };
+
+/* ---------- global events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; Snd.wake();
+  const fn = ACT[el.dataset.act]; if (fn){ e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('pointerdown', () => Snd.wake(), { once:true });
+document.addEventListener('keydown', e => {
+  if ($('#modal').classList.contains('on')){ if (e.key === 'Escape') closeModal(); return; }
+  if (view.name !== 'play' || !G || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const q = G.qs[G.i];
+  if (G.answered){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); ACT.next(); } return; }
+  if (q.kind === 'choice' && /^[1-4]$/.test(e.key) && q.choices[+e.key - 1]){ ACT.pick({ dataset:{ i:+e.key - 1 } }); }
+  if (q.kind === 'build' && e.key === 'Enter' && G.b.placed.length) ACT.check();
+});
+
+'use strict';
+/* =====================================================================
+   UI part 2: Word Book, Kana Lab, Sound Lab, Writing Dojo, Memory Match,
+   Trophies, Settings, boot
+   ===================================================================== */
+const layAll = (it, cls = '') => `<span class="lay ${cls}"><span class="jp">${it.jp}</span><span class="ro">${esc(it.ro)}</span>${it.en ? `<span class="en">${esc(it.en)}</span>` : ''}</span>`;
+const dots = id => `<div class="mastery" title="How well you know it">${[1,2,3,4,5].map(i => `<i class="${strength(id) >= i ? 'on' : ''}"></i>`).join('')}</div>`;
+const recBtns = t => `<span class="recpanel"><button class="say rec mini" data-act="rec" data-t="${esc(t)}" aria-label="Record yourself">🎤 Record</button><span class="after"></span></span>`;
+const hearBtns = (t, mini) => `<button class="say ${mini ? 'mini' : ''}" data-act="hear" data-t="${esc(t)}" aria-label="Listen">🔊</button><button class="say slow ${mini ? 'mini' : ''}" data-act="hear" data-t="${esc(t)}" data-slow="1" aria-label="Listen slowly">🐢</button>`;
+
+/* ---------- record yourself ---------- */
+ACT.rec = async el => {
+  const panel = el.closest('.recpanel'), t = el.dataset.t;
+  if (el.classList.contains('live')){ Rec.stop(); return; }
+  if (!Rec.supported()){ toast('🎤 Recording is not available in this browser.'); return; }
+  try {
+    TTS.stop();
+    await Rec.start(url => {
+      el.classList.remove('live'); el.innerHTML = '🎤 Again'; panel.dataset.url = url;
+      panel.querySelector('.after').innerHTML = `<button class="say mini" data-act="playme">▶ You</button><button class="say slow mini" data-act="compare" data-t="${esc(t)}">⇄ Compare</button>`;
+      ST.prof.recs++; const b = checkBadges(); save(); if (b.length){ sfx('badge'); toast('🏆 New trophy: ' + b[0][2]); }
+    });
+    el.classList.add('live'); el.innerHTML = '⏹ Stop';
+  } catch (e){ toast('🎤 Please allow the microphone so you can hear yourself!'); }
+};
+ACT.playme = el => { const u = el.closest('.recpanel').dataset.url; if (u) Rec.play(u); };
+ACT.compare = async el => { const u = el.closest('.recpanel').dataset.url; if (!u) return; await TTS.speak(el.dataset.t, .8); await sleep(250); await Rec.play(u); };
+
+/* ---------- Word Book ---------- */
+const BOOK_TABS = [['i','😀 い-words'],['na','🟣 な-words'],['verb','🏃 Verbs'],['noun','🔵 Subjects'],['phrase','💬 Phrases']];
+VIEWS.book = p => {
+  const tab = p.tab || 'i';
+  const tabs = BOOK_TABS.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" data-act="booktab" data-k="${k}">${l}</button>`).join('');
+  const note = { i:'Team い: drop い → くない / かった / くなかった.', na:'Team な: act like things → じゃない / でした / じゃなかった.', verb:'Polite forms: ます · ました · ません · ませんでした', noun:'SUBJECTS are who or what a sentence is about. Add は!', phrase:'Tap 🔊 to listen, 🎤 to say it and compare.' }[tab];
+  let cards = '';
+  const hiddenNote = (!S.showJp || !S.showRo || !S.showEn) ? '<div class="banner">👀 Some letters are hidden on purpose. <b>Tap a card</b> to peek at everything!</div>' : '';
+  if (tab === 'i' || tab === 'na') cards = ADJ.filter(a => a.team === tab).map(a => adjCard(a)).join('');
+  if (tab === 'verb') cards = VERB.map(v => verbCard(v)).join('');
+  if (tab === 'noun') cards = NOUN.filter(n => !n.noSubj || true).map(n => nounCard(n)).join('');
+  if (tab === 'phrase') cards = PHRASES.map(ph => `<div class="card wcard phcard" style="grid-column:1/-1;flex-direction:row;text-align:left"><span class="emo" style="font-size:2.2rem">${ph.emoji}</span><div class="grow" data-act="peek">${lay({ jp:esc(ph.kana), ro:ph.ro, en:ph.en }, [], 'sm').replace('lay sm', 'lay sm" style="align-items:flex-start;text-align:left')}</div><div class="btns">${hearBtns(ph.kana, true)}${recBtns(ph.kana)}</div></div>`).join('');
+  $('#screen').innerHTML = `<div class="row" style="justify-content:space-between"><button class="btn small white" data-act="home">← Home</button><div class="title">📚 Word Book</div><span></span></div>
+    <div class="tabs" style="margin-top:12px">${tabs}</div><div class="sub" style="margin-bottom:10px">${note}</div>${hiddenNote}<div class="wgrid">${cards}</div>`;
+  view.refresh = () => VIEWS.book(view);
+};
+ACT.booktab = el => { sfx('tap'); go('book', { tab:el.dataset.k }); };
+ACT.peek = el => { const d = el; d.classList.toggle('peeked'); };
+function formRow(label, ts){ return `<div class="frm"><div><b>${label}</b>${lay({ jp:tokHTML(ts), ro:tokRo(ts), en:'' }, [], 'sm')}</div>${hearBtns(tokKana(ts), true)}</div>`; }
+function wcardShell(w, mid, extra = ''){
+  return `<div class="card wcard"><span class="emo">${w.emoji}</span><div data-act="peekcard" data-k="${w.key}" style="cursor:pointer">${lay(itemOf(w), [], '')}</div>${dots(w.key)}<div class="btns">${hearBtns(w.kana)}${recBtns(w.kana)}</div>${mid}${extra}</div>`;
+}
+ACT.peekcard = el => {
+  const w = BYKEY[el.dataset.k]; if (!w) return; const full = el.dataset.full === '1';
+  el.innerHTML = full ? lay(itemOf(w), []) : layAll(itemOf(w)); el.dataset.full = full ? '0' : '1'; sfx('tap'); TTS.speak(w.kana);
+};
+function adjCard(a){
+  const rows = ['is','not','was','wasnt'].map(f => formRow(FORM_NAME[f], adjTokens(a, f))).join('');
+  return wcardShell(a, `${a.sneaky ? `<div class="tag" style="background:#ffd54a">⚠️ sneaky</div>` : ''}<details class="forms"><summary>Show forms ▾</summary>${rows}</details>`);
+}
+function verbCard(v){
+  const rows = ['dict','masu','masen','mashita','masendeshita'].map(f => formRow({ dict:'Dictionary', masu:'Now', masen:'Not', mashita:'Past', masendeshita:'Didn’t' }[f], verbTokens(v, f))).join('');
+  return wcardShell(v, `<details class="forms"><summary>Show forms ▾</summary>${rows}</details>`);
+}
+function nounCard(n){
+  const ex = n.id === 'watashi' || n.noSubj ? '' : `<details class="forms"><summary>Make a sentence ▾</summary>${(() => { const pr = pairsOf(n)[0], f = formsFor(n)[0], ts = [SUBJ(n), PART('は'), ...adjTokens(pr.a, f)]; return formRow(enAdj(n, pr.e1, f), ts); })()}</details>`;
+  return wcardShell(n, ex);
+}
+
+/* ---------- Kana Lab ---------- */
+const KANA_TABS = [['hira','あ Hiragana'],['kata','ア Katakana'],['voiced','゛ Dots & Circles'],['blend','ゃ Blends']];
+VIEWS.kanalab = p => {
+  const tab = p.tab || 'hira', sel = p.sel || null;
+  const tabs = KANA_TABS.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" data-act="kanatab" data-k="${k}">${l}</button>`).join('');
+  const rows = tab === 'hira' ? KANA_BASIC : tab === 'kata' ? KANA_BASIC : tab === 'voiced' ? KANA_VOICED : KANA_BLEND;
+  const conv = tab === 'kata' ? toKata : x => x;
+  const cols = tab === 'blend' ? 'c3' : '';
+  const cell = k => k ? `<button class="kcell ${sel === k ? 'sel' : ''}" data-act="kana" data-k="${k}">${conv(k)}<small>${S.showRo ? toRomaji(k) : ''}</small></button>` : `<span class="kcell empty"></span>`;
+  const grid = rows.map(r => { const full = tab === 'blend' ? r : [...r, ...Array(5 - r.length).fill(null)]; return full.map(cell).join(''); }).join('');
+  let prev = `<div class="kprev card"><div class="muted" style="font-weight:800">Tap a kana to hear it!</div><div class="huge" style="opacity:.2">あ</div></div>`;
+  if (sel){
+    const c = tab === 'kata' ? toKata(sel) : sel, ro = toRomaji(sel), ex = [...ADJ, ...VERB, ...NOUN].find(w => w.kana.startsWith(sel) || toHira(w.kana).startsWith(sel));
+    prev = `<div class="kprev card"><div class="huge">${c}</div><div class="title">${ro}</div><div class="muted" style="font-weight:800">hiragana ${sel} · katakana ${toKata(sel)}</div>
+      <div class="row center">${hearBtns(sel)}<button class="say rec" data-act="writekana" data-k="${c}">✍️ Write it</button></div>
+      ${ex ? `<div class="bubble" style="margin-top:6px">${emo(ex.emoji)} ${lay(itemOf(ex), [], 'sm')} <button class="say mini" data-act="hear" data-t="${esc(ex.kana)}">🔊</button></div>` : ''}</div>`;
+  }
+  const note = { hira:'Hiragana: the curvy letters for Japanese words.', kata:'Katakana: the pointy letters for foreign words (クッキー, ケーキ, テスト, ハワイ).', voiced:'Two dots (゛) make a buzzy sound. A circle (゜) makes はひふへほ pop: ぱぴぷぺぽ.', blend:'Small ゃ ゅ ょ squish into the kana before them: き + ょ = きょ (kyo).' }[tab];
+  $('#screen').innerHTML = `<div class="row" style="justify-content:space-between"><button class="btn small white" data-act="home">← Home</button><div class="title">🔤 Kana Lab</div><button class="btn small blue" data-act="game" data-id="kanaquiz">🎮 Quiz me</button></div>
+    <div class="tabs" style="margin-top:12px">${tabs}</div><div class="sub" style="margin-bottom:10px">${note}</div>
+    <div class="kwrap"><div class="kgrid ${cols}">${grid}</div>${prev}</div>`;
+  view.refresh = () => VIEWS.kanalab(view);
+};
+ACT.kanatab = el => { sfx('tap'); go('kanalab', { tab:el.dataset.k }); };
+ACT.kana = el => { const k = el.dataset.k; sfx('tap'); TTS.speak(k, .8); go('kanalab', { tab:view.tab, sel:k }); };
+ACT.writekana = el => openPad(el.dataset.k, 'Write this kana!');
+
+/* ---------- Writing pad (finger / mouse) ---------- */
+function makePad(wrap, { ghost = true } = {}){
+  const cv = $('canvas', wrap), g = $('.ghost', wrap), ctx = cv.getContext('2d'); let strokes = [], cur = null;
+  const size = () => { const r = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = '#1b1b1b'; redraw(); fit(); };
+  const fit = () => { if (!g) return; const len = [...g.textContent].length || 1, w = wrap.clientWidth, h = wrap.clientHeight; g.style.fontSize = Math.min(h * .72, (w * .9) / len) + 'px'; };
+  const redraw = () => { ctx.clearRect(0, 0, cv.width, cv.height); strokes.forEach(s => { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); if (s.length === 1) ctx.lineTo(s[0].x + .1, s[0].y); ctx.stroke(); }); };
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); redraw(); });
+  cv.addEventListener('pointermove', e => { if (!cur) return; cur.push(pos(e)); redraw(); });
+  const end = () => { cur = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  size(); addEventListener('resize', size); setTimeout(size, 60);
+  return { clear(){ strokes = []; redraw(); }, undo(){ strokes.pop(); redraw(); }, ink(){ return strokes.length; }, size };
+}
+const padHTML = (text, ghostOn) => `<div class="padwrap" id="pad"><div class="guide"></div><div class="ghost" style="${ghostOn ? '' : 'visibility:hidden'}">${esc(text)}</div><canvas></canvas></div>`;
+let PAD = null;
+function openPad(text, title){
+  openModal(`<h2>${esc(title)}</h2><div class="muted" style="font-weight:800;margin-bottom:8px">Trace the faint letter, then try it again without the guide!</div>${padHTML(text, true)}
+    <div class="row center" style="margin-top:12px"><button class="btn small white" data-act="padundo">↶ Undo</button><button class="btn small white" data-act="padclear">🗑 Clear</button><button class="btn small" data-act="padguide">👁 Guide</button>${hearBtns(text.replace(/[^぀-ヿ]/g, ''), true)}<button class="btn small green" data-act="closemodal">Done ✔</button></div>`);
+  PAD = makePad($('#pad'));
+}
+ACT.padundo = () => PAD && PAD.undo(); ACT.padclear = () => PAD && PAD.clear();
+ACT.padguide = () => { const g = $('.ghost'); if (g) g.style.visibility = g.style.visibility === 'hidden' ? 'visible' : 'hidden'; };
+ACT.closemodal = () => { closeModal(); sfx('tap'); };
+
+/* ---------- Writing Dojo ---------- */
+let W = null;
+function startWrite(){
+  Snd.wake();
+  const pool = [...ADJ, ...VERB, ...NOUN.filter(n => !n.kana.includes(' ')), ...sample(QUIZ_HIRA_EASY, 10).map(k => ({ key:'kana:' + k, id:k, kana:k, ro:toRomaji(k), en:'(kana)', emoji:'🔤', cat:'kana', kanji:null }))];
+  const items = [], used = new Set(); let tries = 0;
+  const scored = shuffle(pool).map(w => ({ w, s:(ST.seen['write|' + w.key] ? 3 : 0) + strength(w.key) * .6 + Math.random() * 2 })).sort((a, b) => a.s - b.s);
+  for (const { w } of scored){ if (items.length >= 5) break; if (used.has(w.key)) continue; used.add(w.key); items.push({ w, key:'write|' + w.key, trace:strength(w.key) < 2 }); }
+  W = { items, i:0, ok:0, checked:false, ghost:true };
+  go('write', { refresh:drawWrite }); sfx('whoosh'); drawWrite();
+}
+VIEWS.write = () => { $('#screen').innerHTML = `<div class="ptop"><button class="iconbtn" data-act="quitw" aria-label="Back">✕</button><div class="progress"><i id="pbar"></i></div><div class="score" id="pscore"></div></div><div id="q"></div>`; };
+ACT.quitw = () => { if (confirm('Leave Writing Dojo?')) go('home'); };
+function writeTarget(w){ return S.kanji !== 'kana' && w.kanji ? w.kanji : w.kana.replace(/ /g, ''); }
+function drawWrite(){
+  if (view.name !== 'write' || !W) return;
+  const it = W.items[W.i], w = it.w, n = W.items.length, target = writeTarget(w);
+  if (W.ghostFor !== W.i){ W.ghost = it.trace; W.ghostFor = W.i; markSeen(it.key); }
+  $('#pbar').style.width = ((W.i + (W.checked ? 1 : 0)) / n * 100) + '%'; $('#pscore').textContent = `✍️ ${W.i + 1}/${n}`;
+  const keep = PAD && W.inkKeep;
+  $('#q').innerHTML = `<div class="card qcard"><div class="qlabel">✍️ Write it in Japanese! ${it.trace ? '(trace it)' : '(from memory)'}</div>
+      <div class="qbig">${emo(w.emoji)}</div><div class="qline">${lay({ jp:'', ro:w.ro, en:w.en }, ['jp', '!'])}</div>${audioRow(w.kana)}</div>
+    <div style="height:12px"></div>${padHTML(target, W.ghost)}
+    <div class="buildbtns"><button class="btn small white" data-act="wundo">↶ Undo</button><button class="btn small white" data-act="wclear">🗑 Clear</button><button class="btn small" data-act="wguide">👁 ${W.ghost ? 'Hide' : 'Show'} guide</button>${W.checked ? '' : '<button class="btn green" data-act="wcheck">Check ✔</button>'}</div>
+    ${W.checked ? `<div class="fb good" id="fb"><h3>✨ Compare with the answer</h3><div class="answerbox">${jpFmt(w.kana.replace(/ /g, ''), w.kanji && S.kanji !== 'kana' ? w.kanji : null)}</div><div class="row center">${lay({ jp:'', ro:w.ro, en:w.en }, ['jp', '!'])}</div>
+      <div class="muted" style="text-align:center;font-weight:800;margin-top:6px">Does yours look the same? Be honest — it helps you learn!</div>
+      <div class="row center" style="margin-top:10px"><button class="btn green" data-act="wrate" data-v="1">✅ I got it!</button><button class="btn blue" data-act="wrate" data-v="0">🔁 Need more practice</button></div></div>` : ''}`;
+  PAD = makePad($('#pad'));
+}
+ACT.wundo = () => PAD && PAD.undo(); ACT.wclear = () => PAD && PAD.clear();
+ACT.wguide = () => { W.ghost = !W.ghost; const g = $('.ghost'); if (g) g.style.visibility = W.ghost ? 'visible' : 'hidden'; const b = $('[data-act=wguide]'); if (b) b.textContent = `👁 ${W.ghost ? 'Hide' : 'Show'} guide`; };
+ACT.wcheck = () => { if (!PAD.ink()){ toast('✏️ Write something first!'); return; } W.checked = true; const g = $('.ghost'); W.ghost = true; sfx('pop'); drawWrite(); const gg = $('.ghost'); if (gg) gg.style.visibility = 'visible'; setTimeout(() => TTS.speak(W.items[W.i].w.kana, .8), 300); };
+ACT.wrate = el => {
+  const ok = el.dataset.v === '1', it = W.items[W.i]; bump(it.w.key, ok); if (ok){ W.ok++; ST.prof.writes++; sfx('good'); FX.burst(innerWidth / 2, innerHeight / 2, 40, ['⭐','✨']); } else sfx('pop');
+  W.checked = false; save();
+  if (W.i < W.items.length - 1){ W.i++; drawWrite(); window.scrollTo(0, 0); }
+  else { const total = W.items.length, stars = W.ok >= 5 ? 3 : W.ok >= 3 ? 2 : W.ok >= 1 ? 1 : 0; awardRound({ title:'Writing Dojo', game:'write', ok:W.ok, total, xp:W.ok * 12 + 10, best:0, stars, missed:[], again:startWrite }); }
+};
+
+/* ---------- Memory Match ---------- */
+let MM = null;
+function startMemory(){
+  Snd.wake();
+  const type = pick(['pic','pic','rom','kk']); let pool;
+  if (type === 'kk') pool = KANJI_POOL().filter(w => w.kanji); else pool = [...ADJ, ...VERB, ...NOUN.filter(n => !n.kana.includes(' ') && !n.noSubj)];
+  let chosen = null;
+  for (let t = 0; t < 40; t++){
+    const cand = [], emos = new Set(); for (const w of shuffle(pool)){ if (emos.has(w.emoji)) continue; emos.add(w.emoji); cand.push(w); if (cand.length === 6) break; }
+    const key = 'memory|' + type + '|' + cand.map(w => w.id).sort().join(','); if (!ST.seen[key] || t === 39){ chosen = { cand, key }; break; }
+  }
+  markSeen(chosen.key);
+  const face = (w, side) => type === 'pic' ? (side ? `<span class="emo" style="font-size:2.4rem">${w.emoji}</span>` : lay(itemOf(w), ['en']))
+    : type === 'rom' ? (side ? `<span class="lay"><span class="ro" style="font-size:1.2rem;color:#8a4b00;font-weight:900">${esc(w.ro)}</span></span>` : lay({ jp:jpFmt(w.kana, w.kanji, 'kana'), ro:'', en:'' }, ['en', 'ro', '!']) || `<span class="lay"><span class="jp">${esc(w.kana)}</span></span>`)
+    : (side ? `<span class="lay"><span class="jp" style="font-size:1.6em">${esc(w.kanji)}</span></span>` : `<span class="lay"><span class="jp">${esc(w.kana)}</span></span>`);
+  const cards = shuffle(chosen.cand.flatMap((w, i) => [{ pair:i, w, side:true, html:face(w, true) }, { pair:i, w, side:false, html:face(w, false) }])).map((c, i) => ({ ...c, id:i }));
+  MM = { cards, open:[], done:0, moves:0, lock:false, type };
+  go('memory', { refresh:() => {} }); sfx('whoosh');
+}
+VIEWS.memory = () => {
+  const label = { pic:'Match the picture with its word!', rom:'Match the romaji with the Japanese!', kk:'Match the kanji with its kana!' }[MM.type];
+  $('#screen').innerHTML = `<div class="ptop"><button class="iconbtn" data-act="quitm" aria-label="Back">✕</button><div class="title" style="flex:1;text-align:center;font-size:1.3rem">🃏 ${label}</div><div class="score" id="mmoves">Moves: 0</div></div>
+    <div class="mgrid">${MM.cards.map(c => `<button class="mcard" data-act="flip" data-id="${c.id}" aria-label="Card ${c.id + 1}"><div class="in"><div class="b emo">🦊</div><div class="f">${c.html}</div></div></button>`).join('')}</div>`;
+};
+ACT.quitm = () => { if (confirm('Leave this game?')) go('home'); };
+ACT.flip = el => {
+  if (MM.lock) return; const c = MM.cards[+el.dataset.id]; if (el.classList.contains('flip') || el.classList.contains('done')) return;
+  el.classList.add('flip'); sfx('flip'); if (!c.side || MM.type === 'kk') TTS.speak(c.w.kana, .85);
+  MM.open.push({ c, el }); if (MM.open.length < 2) return;
+  MM.moves++; $('#mmoves').textContent = 'Moves: ' + MM.moves; MM.lock = true;
+  const [a, b] = MM.open;
+  if (a.c.pair === b.c.pair){
+    setTimeout(() => { [a, b].forEach(x => x.el.classList.add('done')); sfx('good'); bump(a.c.w.key, true); const r = a.el.getBoundingClientRect(); FX.burst(r.left, r.top, 30, ['⭐']); MM.done++; MM.open = []; MM.lock = false; if (MM.done === 6) endMemory(); }, 600);
+  } else { bump(a.c.w.key, false); bump(b.c.w.key, false); setTimeout(() => { [a, b].forEach(x => x.el.classList.remove('flip')); MM.open = []; MM.lock = false; sfx('pop'); }, 1000); }
+};
+function endMemory(){
+  const m = MM.moves, stars = m <= 8 ? 3 : m <= 12 ? 2 : 1; ST.prof.bestMemory = ST.prof.bestMemory ? Math.min(ST.prof.bestMemory, m) : m;
+  setTimeout(() => awardRound({ title:'Memory Match', game:'memory', emoji:'🃏', ok:6, total:6, xp:30 + stars * 10, best:0, stars, missed:[], again:startMemory, extra:`🃏 ${m} moves` }), 900);
+}
+
+/* ---------- Sound Lab (pronunciation) ---------- */
+VIEWS.pron = () => {
+  const hl = (k, h) => h ? esc(k).replace(esc(h), `<mark>${esc(h)}</mark>`) : esc(k);
+  const lesson = (L, i) => `<div class="card lesson"><h3><span class="emo">${L.emoji}</span> ${i + 1}. ${esc(L.title)}</h3><div style="font-weight:700;margin-top:6px">${esc(L.kid)}</div><div class="tip">💡 ${esc(L.tip)}</div>
+    <div class="exs">${L.ex.map(([k, r, en, h]) => `<div class="ex"><div class="lay"><span class="jp" style="font-size:1.8em">${hl(k, h)}</span>${S.showRo ? `<span class="ro">${esc(r)}</span>` : ''}${S.showEn && en ? `<span class="en">${esc(en)}</span>` : ''}</div>
+      ${L.beat ? `<div class="beats" data-beats="${esc(k)}">${moraSplit(k).map(b => `<div class="beat">${esc(b)}</div>`).join('')}</div>` : ''}
+      <div class="row center" style="gap:6px"><button class="say mini" data-act="${L.beat ? 'beatplay' : 'hear'}" data-t="${esc(k.replace(/ → .*/, ''))}">🔊</button><button class="say slow mini" data-act="${L.beat ? 'beatplay' : 'hear'}" data-t="${esc(k)}" data-slow="1">🐢</button>${recBtns(k)}</div></div>`).join('')}</div></div>`;
+  $('#screen').innerHTML = `<div class="row" style="justify-content:space-between"><button class="btn small white" data-act="home">← Home</button><div class="title">🎤 Sound Lab</div><button class="btn small blue" data-act="game" data-id="pron">🎮 Quiz me</button></div>
+    <p class="sub">Pronunciation rules explained simply. Listen 🔊, say it 🎤, then compare ⇄ — your recording stays on your device!</p>
+    ${Rec.supported() ? '' : '<div class="banner">🎤 Recording is not available in this browser, but you can still listen and practice out loud!</div>'}
+    ${LESSONS.map(lesson).join('')}`;
+  view.refresh = () => VIEWS.pron(view);
+};
+ACT.beatplay = async el => {
+  const t = el.dataset.t, slow = !!el.dataset.slow, boxes = $$('.beat', el.closest('.ex')); sfx('tap');
+  TTS.speak(t, slow ? .5 : .75);
+  for (let i = 0; i < boxes.length; i++){ boxes.forEach(b => b.classList.remove('on')); boxes[i].classList.add('on'); await sleep(slow ? 700 : 420); }
+  boxes.forEach(b => b.classList.remove('on'));
+};
+
+/* ---------- Trophies ---------- */
+VIEWS.trophies = () => {
+  const p = ST.prof, words = [...ADJ, ...VERB, ...NOUN].filter(w => strength(w.key) >= 3);
+  $('#screen').innerHTML = `<div class="row" style="justify-content:space-between"><button class="btn small white" data-act="home">← Home</button><div class="title">🏆 Trophies</div><span></span></div>
+    <div class="statrow" style="margin-top:12px"><div class="stat">⭐ ${p.stars} stars</div><div class="stat">🎮 ${p.rounds} rounds</div><div class="stat">💯 ${p.perfects} perfect</div><div class="stat">🔥 ${p.streak}-day streak</div><div class="stat">📚 ${mastered()} words mastered</div></div>
+    <div class="grid g4" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${BADGES.map(b => `<div class="badge ${ST.badges[b[0]] ? '' : 'locked'}"><span class="emo">${b[1]}</span><b>${esc(b[2])}</b><span>${esc(b[3])}</span></div>`).join('')}</div>
+    <div class="section">🎴 Sticker Book <small>master a word to collect its sticker</small></div>
+    <div class="row" style="gap:8px">${[...ADJ, ...VERB, ...NOUN].map(w => `<span class="emo" title="${esc(w.kana)}" style="font-size:2.2rem;${strength(w.key) >= 3 ? '' : 'filter:grayscale(1) opacity(.25)'}">${w.emoji}</span>`).join('')}</div>`;
+};
+
+/* ---------- Settings ---------- */
+function openSettings(){
+  const st = TTS.status(), stTxt = { ok:`✅ Japanese voice found: <b>${esc(TTS.voice ? TTS.voice.name : '')}</b>`, missing:'⚠️ No Japanese voice on this device. Try Chrome, Edge or Safari, or add a Japanese voice in your system settings.', none:'⚠️ This browser cannot speak. Try Chrome, Edge or Safari.', unknown:'⏳ Looking for voices…' }[st];
+  const sw = (k, t, d) => `<div class="setrow"><div><b>${t}</b><small>${d}</small></div><button class="sw ${S[k] ? 'on' : ''}" data-act="set" data-k="${k}" role="switch" aria-checked="${S[k]}" aria-label="${t}"></button></div>`;
+  openModal(`<h2>⚙️ Settings</h2>
+    <div class="setrow"><div><b>Your name</b><small>Shown on the home screen (stays on this device)</small></div><input type="text" id="nm" maxlength="14" value="${esc(S.name)}" placeholder="friend" data-act="name"></div>
+    <div class="section" style="margin:10px 0 0;font-size:1.05rem">👀 What to show</div>
+    ${sw('showJp', 'あ Japanese letters', 'Hiragana / katakana / kanji')}${sw('showRo', 'Aa Romaji', 'Japanese sounds in English letters')}${sw('showEn', 'EN English', 'English meanings')}
+    <div class="setrow"><div><b>Kanji</b><small>How to show words that have kanji</small></div><div class="seg">${[['kana','Kana only'],['ruby','Kanji + helpers'],['kanji','Kanji only']].map(([k, l]) => `<button class="${S.kanji === k ? 'on' : ''}" data-act="kanji" data-k="${k}">${l}</button>`).join('')}</div></div>
+    <div class="section" style="margin:10px 0 0;font-size:1.05rem">🔊 Sound</div>
+    ${sw('sfx', 'Sound effects', 'Dings, pops and fanfares')}${sw('music', 'Music', 'Gentle background music')}${sw('auto', 'Auto-play voice', 'Say words and sentences automatically')}
+    <div class="setrow"><div><b>Voice speed</b><small id="ratev">${S.rate.toFixed(2)}×</small></div><input type="range" min=".5" max="1.1" step=".05" value="${S.rate}" data-act="rate"></div>
+    <div class="setrow"><div><b>Japanese voice</b><small>${stTxt}</small></div>${TTS.ja.length > 1 ? `<select data-act="voice">${TTS.ja.map(v => `<option ${TTS.voice && v.name === TTS.voice.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : ''}</div>
+    <div class="row center" style="margin-top:10px"><button class="btn small" data-act="testvoice">🔊 Test voice</button><button class="btn small coral" data-act="reset">🗑 Reset progress</button><button class="btn small green" data-act="closemodal">Done ✔</button></div>`);
+}
+ACT.settings = openSettings;
+ACT.set = el => { const k = el.dataset.k; if (['showJp','showRo','showEn'].includes(k) && S[k] && [S.showJp, S.showRo, S.showEn].filter(Boolean).length === 1){ toast('Keep at least one on! 👀'); return; } S[k] = !S[k]; save(); if (k === 'music') Snd.music(); el.classList.toggle('on', S[k]); el.setAttribute('aria-checked', S[k]); sfx('tap'); renderTop(); if (view.refresh && k.startsWith('show')) view.refresh(); };
+ACT.kanji = el => { S.kanji = el.dataset.k; save(); sfx('tap'); $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.k === S.kanji)); if (view.refresh) view.refresh(); };
+ACT.testvoice = () => TTS.speak('こんにちは。にほんごを べんきょう しましょう。');
+ACT.reset = () => { if (confirm('Erase ALL stars, levels and trophies on this device?')){ try { localStorage.removeItem('nihongo-quest-v1'); } catch (e) {} location.reload(); } };
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.act === 'rate'){ S.rate = +el.value; $('#ratev').textContent = S.rate.toFixed(2) + '×'; save(); }
+  if (el.dataset && el.dataset.act === 'name'){ S.name = el.value.slice(0, 14); save(); }
+});
+document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.act === 'voice'){ S.voice = el.value; TTS.choose(); save(); TTS.speak('こんにちは'); } });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+/* ---------- boot ---------- */
+FX.init(); renderTop(); go('home');
+setTimeout(() => { if (view.name === 'home') go('home'); }, 1200); // re-check voices after they load
+
+</script>
+</body>
+</html>
